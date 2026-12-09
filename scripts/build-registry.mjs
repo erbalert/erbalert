@@ -201,6 +201,14 @@ const items = [
     files: [ui("tree")],
   },
   {
+    name: "loader-shadcn",
+    type: "registry:ui",
+    title: "Loader & Progress",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("loader")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
