@@ -161,6 +161,14 @@ const items = [
     files: [ui("wizard")],
   },
   {
+    name: "badge-shadcn",
+    type: "registry:ui",
+    title: "Badge",
+    dependencies: cn,
+    registryDependencies: [item("tokens")],
+    files: [ui("badge")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

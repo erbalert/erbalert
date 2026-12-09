@@ -4,6 +4,7 @@ import { ButtonPage } from "@/pages/button"
 import { CheckboxPage } from "@/pages/checkbox"
 import { CounterPage } from "@/pages/counter"
 import { CollapsiblePage } from "@/pages/collapsible"
+import { BadgePage } from "@/pages/badge"
 import { BreadcrumbsPage } from "@/pages/breadcrumbs"
 import { HeaderPage } from "@/pages/header"
 import { HintPage } from "@/pages/hint"
@@ -53,6 +54,7 @@ const pages: Record<string, ComponentType> = {
   menu: MenuPage,
   header: HeaderPage,
   wizard: WizardPage,
+  badge: BadgePage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
