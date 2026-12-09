@@ -43,6 +43,7 @@
   --nc-blue-tint-pressed: #d9e8ff;
   --nc-solid-white-hover: #f9f9f9;
   --nc-solid-white-pressed: #e6e7ea;
+  --nc-grey-transp-idle: rgb(46 58 82 / 0.06);
   --nc-grey-transp-hover: rgb(46 58 82 / 0.09);
   --nc-grey-transp-pressed: rgb(46 58 82 / 0.12);
   /* Red and green states of the same Button variables (Color=Red, Color=Green). */

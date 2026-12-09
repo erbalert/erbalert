@@ -129,6 +129,14 @@ const items = [
     files: [ui("breadcrumbs"), asset("breadcrumb-separator"), asset("more-horizontal"), asset("pin")],
   },
   {
+    name: "pagination-shadcn",
+    type: "registry:ui",
+    title: "Pagination",
+    dependencies: [...cn, "radix-ui"],
+    registryDependencies: [item("tokens"), item("input-shadcn"), item("select-shadcn")],
+    files: [ui("pagination"), asset("chevron-left"), asset("chevron-right")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

@@ -30,6 +30,7 @@
   --color-primary-subtle-active: var(--primary-subtle-active);
   --color-surface-hover: var(--surface-hover);
   --color-surface-active: var(--surface-active);
+  --color-overlay-idle: var(--overlay-idle);
   --color-overlay-hover: var(--overlay-hover);
   --color-overlay-active: var(--overlay-active);
   --color-destructive-hover: var(--destructive-hover);

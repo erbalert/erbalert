@@ -10,6 +10,7 @@ import { InputPage } from "@/pages/input"
 import { DialogPage } from "@/pages/dialog"
 import { NotificationPage } from "@/pages/notification"
 import { PopupPage } from "@/pages/popup"
+import { PaginationPage } from "@/pages/pagination"
 import { PopoverPage } from "@/pages/popover"
 import { RadioGroupPage } from "@/pages/radio-group"
 import { SegmentedPage } from "@/pages/segmented"
@@ -45,6 +46,7 @@ const pages: Record<string, ComponentType> = {
   notification: NotificationPage,
   hint: HintPage,
   breadcrumbs: BreadcrumbsPage,
+  pagination: PaginationPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

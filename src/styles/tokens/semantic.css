@@ -28,6 +28,7 @@
 
   --surface-hover: var(--nc-solid-white-hover);
   --surface-active: var(--nc-solid-white-pressed);
+  --overlay-idle: var(--nc-grey-transp-idle);
   --overlay-hover: var(--nc-grey-transp-hover);
   --overlay-active: var(--nc-grey-transp-pressed);
 
