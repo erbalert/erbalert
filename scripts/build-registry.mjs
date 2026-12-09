@@ -89,6 +89,14 @@ const items = [
     files: [ui("textarea"), asset("input-error")],
   },
   {
+    name: "counter-shadcn",
+    type: "registry:ui",
+    title: "Counter",
+    dependencies: ["cn", "class-variance-authority", "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("counter")],
+  },
+  {
     name: "tabs-shadcn",
     type: "registry:ui",
     title: "Tabs",

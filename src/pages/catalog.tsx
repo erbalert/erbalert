@@ -2,6 +2,7 @@ import type { ComponentType } from "react"
 
 import { ButtonPage } from "@/pages/button"
 import { CheckboxPage } from "@/pages/checkbox"
+import { CounterPage } from "@/pages/counter"
 import { CollapsiblePage } from "@/pages/collapsible"
 import { InputPage } from "@/pages/input"
 import { RadioGroupPage } from "@/pages/radio-group"
@@ -23,6 +24,7 @@ const pages: Record<string, ComponentType> = {
   tabs: TabsPage,
   collapsible: CollapsiblePage,
   checkbox: CheckboxPage,
+  counter: CounterPage,
   "radio-group": RadioGroupPage,
   textarea: TextareaPage,
 }
