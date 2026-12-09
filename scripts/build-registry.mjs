@@ -121,6 +121,14 @@ const items = [
     files: [ui("hint"), asset("popover-close")],
   },
   {
+    name: "breadcrumbs-shadcn",
+    type: "registry:ui",
+    title: "Breadcrumbs",
+    dependencies: ["cn", "radix-ui"],
+    registryDependencies: [item("tokens"), item("button-shadcn")],
+    files: [ui("breadcrumbs"), asset("breadcrumb-separator"), asset("more-horizontal"), asset("pin")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
