@@ -68,7 +68,7 @@ function CounterShadcn({
   const [draft, setDraft] = React.useState<string | null>(null)
   const showLabel = label && size !== "sm"
   const iconButton =
-    "flex shrink-0 items-center justify-center rounded-md text-foreground outline-none disabled:cursor-not-allowed focus-visible:ring-1 focus-visible:ring-primary"
+    "flex shrink-0 cursor-pointer items-center justify-center rounded-md px-0.5 py-0.5 text-foreground outline-none transition-colors hover:bg-overlay-hover active:bg-overlay-active disabled:cursor-not-allowed disabled:hover:bg-transparent focus-visible:ring-1 focus-visible:ring-primary"
 
   return (
     <div data-slot="counter" className={cn("flex w-40 flex-col gap-1", containerClassName)}>
@@ -123,7 +123,7 @@ function CounterShadcn({
               } else if (e.key === "Enter") e.currentTarget.blur()
             }}
             className={cn(
-              "w-full min-w-0 bg-transparent text-center text-foreground tabular-nums outline-none disabled:cursor-not-allowed",
+              "w-full min-w-0 cursor-text bg-transparent text-center text-foreground tabular-nums outline-none disabled:cursor-not-allowed",
               size === "lg" ? "text-[15px] leading-[22px]" : "text-sm leading-5",
               className
             )}
