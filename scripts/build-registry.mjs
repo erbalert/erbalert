@@ -217,6 +217,14 @@ const items = [
     files: [ui("panel"), asset("popover-close")],
   },
   {
+    name: "calendar-shadcn",
+    type: "registry:ui",
+    title: "Calendar",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("calendar")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

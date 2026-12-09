@@ -14,6 +14,7 @@ import { InputPage } from "@/pages/input"
 import { DialogPage } from "@/pages/dialog"
 import { LoaderPage } from "@/pages/loader"
 import { PanelPage } from "@/pages/panel"
+import { CalendarPage } from "@/pages/calendar"
 import { MenuPage } from "@/pages/menu"
 import { NotificationPage } from "@/pages/notification"
 import { PopupPage } from "@/pages/popup"
@@ -67,6 +68,7 @@ const pages: Record<string, ComponentType> = {
   tree: TreePage,
   loader: LoaderPage,
   panel: PanelPage,
+  calendar: CalendarPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
