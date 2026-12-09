@@ -90,6 +90,7 @@
   --shadow-card: 0 0 1px #070d1a33, 0 4px 4px #040a1505, 0 1px 1px #040a150f, 0 3px 10px #040c1d05, 0 0 1px #070d1a1a, 0 0 1px #070d1a0a;
   --shadow-popover: 0 0 2px #00000033, 0 6px 20px #00000026;
   --shadow-dialog: 0 0 2px #0000001f, 0 0 96px #00000029;
+  --shadow-popup: 0 0 1px #0000001f, 0 0 48px #00000029;
   --shadow-slider-thumb: 0 0 1px #070d1a45, 0 3px 5px #040c1d1a, 0 1px 1px #040a150a, 0 -1px 2px #040a150d;
   --shadow-slider-thumb-disabled: 0 0 1px #070d1a14, 0 3px 5px #040c1d08, 0 1px 1px #040a1503, 0 -1px 2px #040a1503;
   --shadow-raised: 0 1px 1px #040a150a, 0 3px 14px #040c1d17, 0 0 1px #070d1a45;
