@@ -193,6 +193,14 @@ const items = [
     files: [ui("accordion")],
   },
   {
+    name: "tree-shadcn",
+    type: "registry:ui",
+    title: "Tree",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens"), item("checkbox-shadcn"), item("tooltip-shadcn")],
+    files: [ui("tree")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

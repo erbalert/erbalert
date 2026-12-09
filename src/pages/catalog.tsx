@@ -24,6 +24,7 @@ import { SelectPage } from "@/pages/select"
 import { SwitchPage } from "@/pages/switch"
 import { SliderPage } from "@/pages/slider"
 import { WizardPage } from "@/pages/wizard"
+import { TreePage } from "@/pages/tree"
 import { TabsPage } from "@/pages/tabs"
 import { TextareaPage } from "@/pages/textarea"
 import { TooltipPage } from "@/pages/tooltip"
@@ -61,6 +62,7 @@ const pages: Record<string, ComponentType> = {
   chip: ChipPage,
   status: StatusPage,
   accordion: AccordionPage,
+  tree: TreePage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
