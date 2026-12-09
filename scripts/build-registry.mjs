@@ -37,7 +37,7 @@ const items = [
     type: "registry:ui",
     title: "Button",
     dependencies: [...cn, "radix-ui"],
-    registryDependencies: [item("tokens")],
+    registryDependencies: [item("tokens"), item("loader-shadcn")],
     files: [ui("button")],
   },
   {

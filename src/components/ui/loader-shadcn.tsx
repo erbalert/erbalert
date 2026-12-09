@@ -6,7 +6,7 @@ import { CircleAlert, X } from "lucide-react"
 /*
  * Netcracker X 2.0 Loader & Progress (page 42): three components.
  * CircularLoaderShadcn: shows that a short, indeterminate process runs (2-5 seconds); it can sit inside a button or an input.
- *   Sizes 16 / 20 / 32 / 48 (stroke 1.5 / 2 / 3 / 4), colors blue, white, green, red.
+ *   Sizes 16 / 20 / 32 / 48 (stroke 1.5 / 2 / 3 / 4), colors blue, white, green, red (or "current": the text color, for buttons).
  * LineLoaderShadcn: an alternative for a process of at most 10-20 seconds, such as loading a page (indeterminate bar).
  *   Sizes small 4px, medium 6px, large 8px; colors blue, red, green; the track is grey 6% on a white background or white 20% on a dark one.
  * LineProgressShadcn: for a long process (more than 10 seconds), it shows the percent of completion. The percent (13/20) can stand left or right of the bar,
@@ -14,7 +14,7 @@ import { CircleAlert, X } from "lucide-react"
  * The percent is read by screen readers (role progressbar).
  */
 const circleSizes = { 16: 1.5, 20: 2, 32: 3, 48: 4 } as const
-const circleColors = { blue: "text-primary", white: "text-white", green: "text-[#00bb5b]", red: "text-[#ff5260]" }
+const circleColors = { current: "text-current", blue: "text-primary", white: "text-white", green: "text-[#00bb5b]", red: "text-[#ff5260]" }
 
 type CircularLoaderShadcnProps = Omit<React.ComponentProps<"svg">, "color"> & {
   size?: keyof typeof circleSizes

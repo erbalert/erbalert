@@ -3,6 +3,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
 
+import { CircularLoaderShadcn } from "@/components/ui/loader-shadcn"
+
 /*
  * Netcracker X 2.0 button (node 55495:378320, set 94050:508897).
  * variant: primary, secondary, outline, light, text. tone: default (blue / black), danger (red), success (green);
@@ -11,6 +13,8 @@ import { Slot } from "radix-ui"
  * Sizes: sm 24, md 32, lg 44. Side padding in Figma: filled and bordered 16 / 24 / 28 (border included),
  * light 6 / 8 / 12, text none. Disabled is 50% opacity. A trailing icon (the dropdown chevron) is 20px wide but
  * takes 16px of layout, so it sits tight to the text.
+ * loading: a Circular Loader in the text color (16px, 20px in the large size) goes before the text, the button keeps its width,
+ * ignores clicks and says aria-busy (Figma has no loading state; the Loader page says it can be integrated into a button).
  */
 type BV = "primary" | "default" | "destructive" | "secondary" | "outline" | "light" | "ghost" | "text" | "link"
 const FILLED: BV[] = ["primary", "default", "destructive"]
@@ -134,10 +138,14 @@ function ButtonShadcn({
   tone = "default",
   size = "md",
   asChild = false,
+  loading = false,
+  children,
+  disabled,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonShadcnVariants> & {
     asChild?: boolean
+    loading?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "button"
 
@@ -146,9 +154,21 @@ function ButtonShadcn({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonShadcnVariants({ variant, tone, size }), className)}
+      aria-busy={loading || undefined}
+      data-loading={loading || undefined}
+      disabled={disabled}
+      className={cn(buttonShadcnVariants({ variant, tone, size }), loading && "pointer-events-none", className)}
       {...props}
-    />
+    >
+      {loading && !asChild ? (
+        <>
+          <CircularLoaderShadcn color="current" size={size === "lg" ? 20 : 16} label="Loading" />
+          {children}
+        </>
+      ) : (
+        children
+      )}
+    </Comp>
   )
 }
 

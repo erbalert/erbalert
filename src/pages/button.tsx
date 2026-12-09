@@ -59,6 +59,29 @@ export function ButtonPage() {
       </section>
 
       <section>
+        <h2 className={heading}>Загрузка (loading)</h2>
+        <div className={row}>
+          <ButtonShadcn loading size="sm">
+            Saving
+          </ButtonShadcn>
+          <ButtonShadcn loading>Saving</ButtonShadcn>
+          <ButtonShadcn loading size="lg">
+            Saving
+          </ButtonShadcn>
+          <ButtonShadcn loading variant="secondary">
+            Saving
+          </ButtonShadcn>
+          <ButtonShadcn loading variant="outline" tone="danger">
+            Deleting
+          </ButtonShadcn>
+          <ButtonShadcn loading variant="light">
+            Loading
+          </ButtonShadcn>
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">Кнопка сохраняет ширину текста, не нажимается и сообщает aria-busy.</p>
+      </section>
+
+      <section>
         <h2 className={heading}>Цвета: default, danger, success</h2>
         <div className={row}>
           <ButtonShadcn>Save</ButtonShadcn>
