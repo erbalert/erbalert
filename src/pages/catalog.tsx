@@ -16,6 +16,7 @@ import { LoaderPage } from "@/pages/loader"
 import { PanelPage } from "@/pages/panel"
 import { CalendarPage } from "@/pages/calendar"
 import { DatePickerPage } from "@/pages/date-picker"
+import { TimePickerPage } from "@/pages/time-picker"
 import { MenuPage } from "@/pages/menu"
 import { NotificationPage } from "@/pages/notification"
 import { PopupPage } from "@/pages/popup"
@@ -71,6 +72,7 @@ const pages: Record<string, ComponentType> = {
   panel: PanelPage,
   calendar: CalendarPage,
   "date-picker": DatePickerPage,
+  "time-picker": TimePickerPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
