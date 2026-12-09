@@ -28,7 +28,7 @@ and the alias `@/` pointing to `src/`.
 1. Add the registry to `components.json` (once), replacing the address with your site:
 
    ```json
-   { "registries": { "@nc": "https://OWNER.github.io/REPO/r/{name}.json" } }
+   { "registries": { "@nc": "https://erbalert.github.io/erbalert/r/{name}.json" } }
    ```
 
 2. Install a component. Tokens and other components it needs come with it:
