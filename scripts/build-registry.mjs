@@ -65,6 +65,14 @@ const items = [
     files: [ui("switch")],
   },
   {
+    name: "segmented-shadcn",
+    type: "registry:ui",
+    title: "Segmented",
+    dependencies: ["cn", "radix-ui", "class-variance-authority"],
+    registryDependencies: [item("tokens")],
+    files: [ui("segmented")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

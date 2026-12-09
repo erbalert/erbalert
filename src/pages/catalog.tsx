@@ -6,6 +6,7 @@ import { CounterPage } from "@/pages/counter"
 import { CollapsiblePage } from "@/pages/collapsible"
 import { InputPage } from "@/pages/input"
 import { RadioGroupPage } from "@/pages/radio-group"
+import { SegmentedPage } from "@/pages/segmented"
 import { SelectPage } from "@/pages/select"
 import { SwitchPage } from "@/pages/switch"
 import { SliderPage } from "@/pages/slider"
@@ -29,6 +30,7 @@ const pages: Record<string, ComponentType> = {
   counter: CounterPage,
   "radio-group": RadioGroupPage,
   textarea: TextareaPage,
+  segmented: SegmentedPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
