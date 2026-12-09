@@ -12,12 +12,20 @@ import { cn } from "cn"
  * Figma gives no auto-close time: a toast stays 6s by default, hover pauses it, loading stays until you close it (duration 0 = stay).
  * AlertNotificationShadcn (Alert Notifications): the same tinted message built into a screen (a form, a popup): full width, no cross and no
  * shadow, the user cannot close it, it just goes away when it is no longer needed. One text button can stand in the same row (`actionsInline`).
- * Not built yet: Notification Center / Tray.
+ * NotificationTrayShadcn (Notification Center, page 37, ".4. Notification Tray" 142051:820580): a 340px card (radius 10, popover shadow) with the header
+ * "Notifications" and a "Clear All" text button, then the list of notifications the user closed or ignored. Each row: type icon, bold title, text, time (12/16 grey),
+ * a cross on the right that removes this one; rows are separated by a 1px line. The list scrolls (max 430px). With no items it says "No notifications yet".
  */
-type NotificationType = "info" | "success" | "warning" | "error" | "loading" | "custom"
+type NotificationType =
+  "info" | "success" | "warning" | "error" | "loading" | "custom"
 type NotificationVariant = "light" | "dark" | "colored"
 
-const COLORS = { info: "#0068FF", success: "#00BB5B", warning: "#FFB02E", error: "#FF5260" }
+const COLORS = {
+  info: "#0068FF",
+  success: "#00BB5B",
+  warning: "#FFB02E",
+  error: "#FF5260",
+}
 const DARK_INFO = "#4FC0F8"
 const TINT: Record<NotificationType, string> = {
   info: "bg-[#e1f0fe]",
@@ -42,15 +50,41 @@ const SPINNER =
 const CLOSE =
   "M15.5303 5.53033C15.8232 5.23744 15.8232 4.76256 15.5303 4.46967C15.2374 4.17678 14.7626 4.17678 14.4697 4.46967L10 8.93934L5.53033 4.46967C5.23744 4.17678 4.76256 4.17678 4.46967 4.46967C4.17678 4.76256 4.17678 5.23744 4.46967 5.53033L8.93934 10L4.46967 14.4697C4.17678 14.7626 4.17678 15.2374 4.46967 15.5303C4.76256 15.8232 5.23744 15.8232 5.53033 15.5303L10 11.0607L14.4697 15.5303C14.7626 15.8232 15.2374 15.8232 15.5303 15.5303C15.8232 15.2374 15.8232 14.7626 15.5303 14.4697L11.0607 10L15.5303 5.53033Z"
 
-function TypeIcon({ type, variant }: { type: NotificationType; variant: NotificationVariant }) {
+function TypeIcon({
+  type,
+  variant,
+}: {
+  type: NotificationType
+  variant: NotificationVariant
+}) {
   if (type === "custom") {
-    return <span className="size-5 rounded-[4px] border border-dashed border-current opacity-70" aria-hidden />
+    return (
+      <span
+        className="size-5 rounded-[4px] border border-dashed border-current opacity-70"
+        aria-hidden
+      />
+    )
   }
-  const color = type === "info" || type === "loading" ? (variant === "dark" ? DARK_INFO : COLORS.info) : COLORS[type]
+  const color =
+    type === "info" || type === "loading"
+      ? variant === "dark"
+        ? DARK_INFO
+        : COLORS.info
+      : COLORS[type]
   if (type === "loading") {
     return (
-      <svg viewBox="0 0 20 20" className="size-5 animate-spin" fill="none" aria-hidden>
-        <path d={SPINNER} stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <svg
+        viewBox="0 0 20 20"
+        className="size-5 animate-spin"
+        fill="none"
+        aria-hidden
+      >
+        <path
+          d={SPINNER}
+          stroke={color}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
       </svg>
     )
   }
@@ -105,10 +139,24 @@ function NotificationShadcn({
       {...props}
     >
       <div className="flex min-h-0 min-w-0 flex-1 items-start gap-1.5 self-stretch py-0.5">
-        <span className={cn("flex size-5 shrink-0 items-center justify-center", variant === "colored" && type === "custom" && "text-secondary-foreground")}>
+        <span
+          className={cn(
+            "flex size-5 shrink-0 items-center justify-center",
+            variant === "colored" &&
+              type === "custom" &&
+              "text-secondary-foreground"
+          )}
+        >
           {icon ?? <TypeIcon type={type} variant={variant} />}
         </span>
-        <div className={cn("nc-scrollbar flex min-w-0 flex-1 self-stretch overflow-y-auto", actionsInline ? "flex-row items-start justify-between gap-3" : "flex-col gap-1")}>
+        <div
+          className={cn(
+            "nc-scrollbar flex min-w-0 flex-1 self-stretch overflow-y-auto",
+            actionsInline
+              ? "flex-row items-start justify-between gap-3"
+              : "flex-col gap-1"
+          )}
+        >
           <div className="flex min-w-0 flex-col gap-1 break-words">
             {title && <div className="font-semibold">{title}</div>}
             <div>{children}</div>
@@ -132,7 +180,9 @@ function NotificationShadcn({
           onClick={onClose}
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            dark ? "text-[#b4bfcf] hover:bg-white/15" : "text-secondary-foreground hover:bg-overlay-hover"
+            dark
+              ? "text-[#b4bfcf] hover:bg-white/15"
+              : "text-secondary-foreground hover:bg-overlay-hover"
           )}
         >
           <svg viewBox="0 0 20 20" className="size-5" aria-hidden>
@@ -158,7 +208,10 @@ type NotifyOptions = {
 }
 type Item = NotifyOptions & { id: number }
 
-type Ctx = { notify: (options: NotifyOptions) => number; dismiss: (id?: number) => void }
+type Ctx = {
+  notify: (options: NotifyOptions) => number
+  dismiss: (id?: number) => void
+}
 const NotificationContext = React.createContext<Ctx | null>(null)
 
 const MAX_VISIBLE = 3
@@ -200,7 +253,9 @@ function NotificationProviderShadcn({
   const counter = React.useRef(0)
 
   const dismiss = React.useCallback((id?: number) => {
-    setItems((list) => (id === undefined ? [] : list.filter((item) => item.id !== id)))
+    setItems((list) =>
+      id === undefined ? [] : list.filter((item) => item.id !== id)
+    )
   }, [])
   const notify = React.useCallback((options: NotifyOptions) => {
     const id = ++counter.current
@@ -216,7 +271,10 @@ function NotificationProviderShadcn({
       {children}
       <div
         data-slot="notification-stack"
-        className={cn("pointer-events-none fixed right-4 z-[100] flex w-[300px] gap-2", top ? "top-4 flex-col-reverse justify-end" : "bottom-4 flex-col")}
+        className={cn(
+          "pointer-events-none fixed right-4 z-[100] flex w-[300px] gap-2",
+          top ? "top-4 flex-col-reverse justify-end" : "bottom-4 flex-col"
+        )}
       >
         {items.map((item) => (
           <div key={item.id} className="pointer-events-auto">
@@ -230,16 +288,126 @@ function NotificationProviderShadcn({
 
 function useNotificationShadcn() {
   const ctx = React.useContext(NotificationContext)
-  if (!ctx) throw new Error("useNotificationShadcn must be used inside NotificationProviderShadcn")
+  if (!ctx)
+    throw new Error(
+      "useNotificationShadcn must be used inside NotificationProviderShadcn"
+    )
   return ctx
 }
 
-type AlertNotificationShadcnProps = Omit<NotificationShadcnProps, "variant" | "onClose">
+type AlertNotificationShadcnProps = Omit<
+  NotificationShadcnProps,
+  "variant" | "onClose"
+>
 
 /** Alert Notification: a tinted message inside a screen; it has no cross and cannot be closed by the user. */
-function AlertNotificationShadcn({ className, ...props }: AlertNotificationShadcnProps) {
-  return <NotificationShadcn variant="colored" data-slot="alert-notification" className={cn("max-h-none w-full", className)} {...props} />
+function AlertNotificationShadcn({
+  className,
+  ...props
+}: AlertNotificationShadcnProps) {
+  return (
+    <NotificationShadcn
+      variant="colored"
+      data-slot="alert-notification"
+      className={cn("max-h-none w-full", className)}
+      {...props}
+    />
+  )
 }
 
-export { NotificationShadcn, AlertNotificationShadcn, NotificationProviderShadcn, useNotificationShadcn }
-export type { NotificationType, NotificationVariant, NotifyOptions }
+type TrayItem = {
+  id: string
+  type?: Exclude<NotificationType, "loading">
+  title: React.ReactNode
+  description?: React.ReactNode
+  time?: React.ReactNode
+}
+
+type NotificationTrayShadcnProps = Omit<
+  React.ComponentProps<"div">,
+  "title"
+> & {
+  items: TrayItem[]
+  onRemove?: (id: string) => void
+  onClearAll?: () => void
+  title?: React.ReactNode
+}
+
+function NotificationTrayShadcn({
+  items,
+  onRemove,
+  onClearAll,
+  title = "Notifications",
+  className,
+  ...props
+}: NotificationTrayShadcnProps) {
+  return (
+    <div
+      data-slot="notification-tray"
+      className={cn(
+        "flex w-[340px] flex-col gap-3 rounded-[10px] bg-card px-4 pt-3 pb-4 text-sm text-card-foreground shadow-popover",
+        className
+      )}
+      {...props}
+    >
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-base font-semibold">{title}</h2>
+        {items.length > 0 && (
+          <button
+            type="button"
+            onClick={onClearAll}
+            className="rounded-md px-1 py-0.5 text-sm font-medium text-secondary-foreground outline-none hover:bg-overlay-hover focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            Clear All
+          </button>
+        )}
+      </div>
+      {items.length === 0 ? (
+        <div className="flex h-[200px] items-center justify-center border-t border-border text-base text-[#b4bfcf]">
+          No notifications yet
+        </div>
+      ) : (
+        <ul className="nc-scrollbar -mx-4 max-h-[430px] overflow-y-auto border-t border-border">
+          {items.map((item) => (
+            <li
+              key={item.id}
+              className="flex items-start gap-1.5 border-b border-border px-4 py-2 last:border-b-0"
+            >
+              <span className="flex size-5 shrink-0 items-center justify-center">
+                <TypeIcon type={item.type ?? "info"} variant="light" />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-col gap-1 break-words">
+                <div className="font-semibold">{item.title}</div>
+                {item.description && <div>{item.description}</div>}
+                {item.time && (
+                  <div className="text-xs leading-4 text-muted-foreground">
+                    {item.time}
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                aria-label="Remove notification"
+                onClick={() => onRemove?.(item.id)}
+                className="flex size-6 shrink-0 items-center justify-center rounded-md text-secondary-foreground outline-none hover:bg-overlay-hover focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <svg viewBox="0 0 20 20" className="size-5" aria-hidden>
+                  <path d={CLOSE} fill="currentColor" />
+                </svg>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+export {
+  NotificationShadcn,
+  NotificationTrayShadcn,
+  AlertNotificationShadcn,
+  NotificationProviderShadcn,
+  useNotificationShadcn,
+}
+export type { TrayItem, NotificationType, NotificationVariant, NotifyOptions }
