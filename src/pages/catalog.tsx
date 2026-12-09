@@ -8,6 +8,7 @@ import { BreadcrumbsPage } from "@/pages/breadcrumbs"
 import { HintPage } from "@/pages/hint"
 import { InputPage } from "@/pages/input"
 import { DialogPage } from "@/pages/dialog"
+import { MenuPage } from "@/pages/menu"
 import { NotificationPage } from "@/pages/notification"
 import { PopupPage } from "@/pages/popup"
 import { PaginationPage } from "@/pages/pagination"
@@ -47,6 +48,7 @@ const pages: Record<string, ComponentType> = {
   hint: HintPage,
   breadcrumbs: BreadcrumbsPage,
   pagination: PaginationPage,
+  menu: MenuPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

@@ -137,6 +137,14 @@ const items = [
     files: [ui("pagination"), asset("chevron-left"), asset("chevron-right")],
   },
   {
+    name: "menu-shadcn",
+    type: "registry:ui",
+    title: "Menu",
+    dependencies: ["cn"],
+    registryDependencies: [item("tokens"), item("tooltip-shadcn")],
+    files: [ui("menu"), asset("arrow-left"), asset("menu-collapse")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
