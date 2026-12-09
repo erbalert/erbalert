@@ -164,7 +164,6 @@ const items = [
     name: "tabs-shadcn",
     type: "registry:ui",
     title: "Tabs",
-    description: "shadcn default styling, not yet tuned to Netcracker X.",
     dependencies: [...cn, "radix-ui"],
     registryDependencies: [item("tokens")],
     files: [ui("tabs")],

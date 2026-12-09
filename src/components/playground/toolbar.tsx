@@ -6,13 +6,10 @@ import {
   SelectTriggerShadcn,
 } from "@/components/ui/select-shadcn"
 import { SwitchShadcn } from "@/components/ui/switch-shadcn"
-import { TabsShadcn, TabsListShadcn, TabsTriggerShadcn } from "@/components/ui/tabs-shadcn"
+import { SegmentedShadcn, SegmentedItemShadcn } from "@/components/ui/segmented-shadcn"
 import { Icon } from "./icon"
 
 const card = "flex h-[68px] items-center rounded-xl bg-card shadow-card"
-const tab =
-  "h-9 rounded-sm px-3.5 text-sm font-normal text-secondary-foreground data-active:shadow-raised!"
-
 export function Toolbar({
   debug,
   onDebugChange,
@@ -33,16 +30,10 @@ export function Toolbar({
       </div>
 
       <div className={`${card} min-w-0 flex-1 gap-2 px-4`}>
-        <TabsShadcn defaultValue="text">
-          <TabsListShadcn className="h-11! gap-1 rounded-md p-1">
-            <TabsTriggerShadcn value="text" className={tab}>
-              Text Chat
-            </TabsTriggerShadcn>
-            <TabsTriggerShadcn value="voice" className={tab}>
-              Voice Call
-            </TabsTriggerShadcn>
-          </TabsListShadcn>
-        </TabsShadcn>
+        <SegmentedShadcn defaultValue="text" aria-label="Chat mode">
+          <SegmentedItemShadcn value="text">Text Chat</SegmentedItemShadcn>
+          <SegmentedItemShadcn value="voice">Voice Call</SegmentedItemShadcn>
+        </SegmentedShadcn>
         <SelectShadcn defaultValue="simulation">
           <SelectTriggerShadcn
             aria-label="Scenario"
