@@ -10,7 +10,9 @@ import { cn } from "cn"
  * of the stack and push the older ones down, at most 3 are shown, the fourth removes the oldest.
  * Long text scrolls inside the toast: max height 166px with a title and 140px without.
  * Figma gives no auto-close time: a toast stays 6s by default, hover pauses it, loading stays until you close it (duration 0 = stay).
- * Not built yet: Alert Notifications, Notification Center / Tray.
+ * AlertNotificationShadcn (Alert Notifications): the same tinted message built into a screen (a form, a popup): full width, no cross and no
+ * shadow, the user cannot close it, it just goes away when it is no longer needed. One text button can stand in the same row (`actionsInline`).
+ * Not built yet: Notification Center / Tray.
  */
 type NotificationType = "info" | "success" | "warning" | "error" | "loading" | "custom"
 type NotificationVariant = "light" | "dark" | "colored"
@@ -69,6 +71,8 @@ type NotificationShadcnProps = Omit<React.ComponentProps<"div">, "title"> & {
   icon?: React.ReactNode
   /** Shows the close cross. */
   onClose?: () => void
+  /** Puts the buttons in the same row as the text, on the right (Figma "Action Inline": one button only). */
+  actionsInline?: boolean
 }
 
 function NotificationShadcn({
@@ -78,6 +82,7 @@ function NotificationShadcn({
   actions,
   icon,
   onClose,
+  actionsInline = false,
   className,
   children,
   ...props
@@ -103,8 +108,8 @@ function NotificationShadcn({
         <span className={cn("flex size-5 shrink-0 items-center justify-center", variant === "colored" && type === "custom" && "text-secondary-foreground")}>
           {icon ?? <TypeIcon type={type} variant={variant} />}
         </span>
-        <div className="nc-scrollbar flex min-w-0 flex-1 flex-col gap-1 self-stretch overflow-y-auto">
-          <div className="flex flex-col gap-1 break-words">
+        <div className={cn("nc-scrollbar flex min-w-0 flex-1 self-stretch overflow-y-auto", actionsInline ? "flex-row items-start justify-between gap-3" : "flex-col gap-1")}>
+          <div className="flex min-w-0 flex-col gap-1 break-words">
             {title && <div className="font-semibold">{title}</div>}
             <div>{children}</div>
           </div>
@@ -229,5 +234,12 @@ function useNotificationShadcn() {
   return ctx
 }
 
-export { NotificationShadcn, NotificationProviderShadcn, useNotificationShadcn }
+type AlertNotificationShadcnProps = Omit<NotificationShadcnProps, "variant" | "onClose">
+
+/** Alert Notification: a tinted message inside a screen; it has no cross and cannot be closed by the user. */
+function AlertNotificationShadcn({ className, ...props }: AlertNotificationShadcnProps) {
+  return <NotificationShadcn variant="colored" data-slot="alert-notification" className={cn("max-h-none w-full", className)} {...props} />
+}
+
+export { NotificationShadcn, AlertNotificationShadcn, NotificationProviderShadcn, useNotificationShadcn }
 export type { NotificationType, NotificationVariant, NotifyOptions }

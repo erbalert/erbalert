@@ -3,6 +3,7 @@ import { useRef, useState } from "react"
 import { ButtonShadcn } from "@/components/ui/button-shadcn"
 import {
   NotificationProviderShadcn,
+  AlertNotificationShadcn,
   NotificationShadcn,
   useNotificationShadcn,
   type NotificationType,
@@ -129,6 +130,28 @@ export function NotificationPage() {
             <NotificationShadcn variant="colored" type="success">
               Colored without close
             </NotificationShadcn>
+          </div>
+        </section>
+
+        <section>
+          <h2 className={heading}>Alert Notifications (внутри экрана, без крестика)</h2>
+          <div className="flex max-w-[360px] flex-col gap-3">
+            <AlertNotificationShadcn type="info">Description</AlertNotificationShadcn>
+            <AlertNotificationShadcn type="error">Wrong username or password</AlertNotificationShadcn>
+            <AlertNotificationShadcn type="warning">Description</AlertNotificationShadcn>
+            <AlertNotificationShadcn type="success">Description</AlertNotificationShadcn>
+            <AlertNotificationShadcn type="info" title="Notification Message">
+              Description
+            </AlertNotificationShadcn>
+            <AlertNotificationShadcn type="info" actions={<button type="button">Button</button>}>
+              Description
+            </AlertNotificationShadcn>
+            <AlertNotificationShadcn type="info" title="Notification Message" actions={<><button type="button">Button</button><button type="button">Button</button></>}>
+              Description
+            </AlertNotificationShadcn>
+            <AlertNotificationShadcn type="info" actionsInline actions={<button type="button">Button</button>}>
+              Notification Message
+            </AlertNotificationShadcn>
           </div>
         </section>
 
