@@ -169,6 +169,14 @@ const items = [
     files: [ui("badge")],
   },
   {
+    name: "chip-shadcn",
+    type: "registry:ui",
+    title: "Chips",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("chip")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
