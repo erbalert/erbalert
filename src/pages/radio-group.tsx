@@ -45,6 +45,14 @@ export function RadioGroupPage() {
           ))}
         </RadioGroupShadcn>
       </section>
+      <section>
+        <h2 className={heading}>Ошибка группы</h2>
+        <RadioGroupShadcn error="Please select an option">
+          {["Noto Sans", "Inter", "Roboto", "Open Sans"].map((name) => (
+            <RadioGroupItemShadcn key={name} value={name} label={name} />
+          ))}
+        </RadioGroupShadcn>
+      </section>
     </main>
   )
 }

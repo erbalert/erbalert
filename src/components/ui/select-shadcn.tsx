@@ -87,7 +87,7 @@ function SelectTriggerShadcn({
             <span
               className={cn(
                 "pointer-events-none absolute left-0 truncate text-muted-foreground transition-[top,font-size,line-height] duration-100",
-                "group-data-[state=open]/field:text-primary group-data-error/field:text-destructive group-data-disabled/field:text-field-disabled-text",
+                "group-data-[state=open]/field:text-primary group-data-error/field:text-destructive",
                 floats
                   ? "top-1 text-2xs leading-[14px] tracking-[0.03em] group-data-placeholder/field:group-not-data-[state=open]/field:top-[10px] group-data-placeholder/field:group-not-data-[state=open]/field:text-sm group-data-placeholder/field:group-not-data-[state=open]/field:leading-5 group-data-placeholder/field:group-not-data-[state=open]/field:tracking-normal"
                   : "top-1/2 -translate-y-1/2 text-sm leading-5 group-not-data-placeholder/field:hidden"
@@ -99,7 +99,7 @@ function SelectTriggerShadcn({
           )}
           <span
             className={cn(
-              "block w-full truncate text-sm leading-5 text-foreground group-data-disabled/field:text-field-disabled-text",
+              "block w-full truncate text-sm leading-5 text-foreground",
               "*:data-[slot=select-value]:block"
             )}
           >
@@ -107,7 +107,7 @@ function SelectTriggerShadcn({
           </span>
         </span>
         <SelectPrimitive.Icon asChild>
-          <img alt="" src={chevronIcon} className="pointer-events-none size-5 shrink-0 group-data-disabled/field:opacity-40" />
+          <img alt="" src={chevronIcon} className="pointer-events-none size-5 shrink-0" />
         </SelectPrimitive.Icon>
         {error && <img alt="" src={errorIcon} className="size-5 shrink-0" />}
       </SelectPrimitive.Trigger>

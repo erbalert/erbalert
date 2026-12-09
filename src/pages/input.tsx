@@ -66,6 +66,15 @@ export function InputPage() {
           <InputShadcn size="sm" placeholder="Без label" />
         </div>
       </section>
+
+      <section>
+        <h2 className={heading}>Кнопка очистки и пароль</h2>
+        <div className="grid grid-cols-3 gap-5">
+          <InputShadcn label="First Name" clearable defaultValue="Konstantin" />
+          <InputShadcn label="Password" type="password" defaultValue="SuperStrong" />
+          <InputShadcn label="Search" clearable size="sm" defaultValue="Query" />
+        </div>
+      </section>
     </main>
   )
 }

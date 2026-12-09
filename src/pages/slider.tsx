@@ -1,3 +1,5 @@
+import { Volume1, Volume2 } from "lucide-react"
+
 import { SliderShadcn } from "@/components/ui/slider-shadcn"
 
 const marks = [0, 25, 50, 75, 100]
@@ -27,6 +29,13 @@ export function SliderPage() {
           </div>
         </section>
       ))}
+      <section>
+        <h2 className="mb-10 text-base font-semibold">Иконки и формат подсказки</h2>
+        <div className="flex gap-10">
+          <SliderShadcn defaultValue={[80]} startIcon={<Volume1 />} endIcon={<Volume2 />} formatValue={(v) => `${v}%`} />
+          <SliderShadcn defaultValue={[80]} disabled startIcon={<Volume1 />} endIcon={<Volume2 />} />
+        </div>
+      </section>
       <p className="text-xs text-muted-foreground">Подсказка со значением появляется при наведении на ползунок.</p>
     </main>
   )

@@ -31,6 +31,19 @@ export function TextareaPage() {
           </div>
         </section>
       ))}
+      <section>
+        <h2 className={heading}>Hug content (растёт с текстом)</h2>
+        <div className="grid grid-cols-[repeat(2,240px)] items-start gap-6">
+          <TextareaShadcn hugContent label="Description" />
+          <TextareaShadcn
+            hugContent
+            label="Description"
+            defaultValue="Marketing and Commerce Cloud attracts and drives customer loyalty by leveraging artificial intelligence"
+          />
+          <TextareaShadcn hugContent variant="outline" label="Description" required error hint="This field is required" />
+          <TextareaShadcn hugContent readOnly label="Description" defaultValue="Read only" />
+        </div>
+      </section>
     </main>
   )
 }

@@ -23,7 +23,7 @@ export function CheckboxPage() {
           ← В каталог
         </a>
       </header>
-      {(["md", "sm"] as const).flatMap((size) =>
+      {(["lg", "md", "sm"] as const).flatMap((size) =>
         (["square", "round"] as const).map((shape) => (
           <section key={size + shape}>
             <h2 className={heading}>
