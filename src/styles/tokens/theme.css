@@ -60,6 +60,8 @@
   --color-field-border: var(--field-border);
   --color-field-border-hover: var(--field-border-hover);
   --color-field-disabled-text: var(--field-disabled-text);
+  --color-control-border: var(--control-border);
+  --color-control-hover: var(--control-hover);
   --color-switch-off: var(--switch-off);
   --color-switch-off-hover: var(--switch-off-hover);
   --color-switch-border: var(--switch-border);

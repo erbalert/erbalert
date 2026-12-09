@@ -1,11 +1,14 @@
 import type { ComponentType } from "react"
 
 import { ButtonPage } from "@/pages/button"
+import { CheckboxPage } from "@/pages/checkbox"
 import { CollapsiblePage } from "@/pages/collapsible"
 import { InputPage } from "@/pages/input"
+import { RadioGroupPage } from "@/pages/radio-group"
 import { SelectPage } from "@/pages/select"
 import { SwitchPage } from "@/pages/switch"
 import { TabsPage } from "@/pages/tabs"
+import { TextareaPage } from "@/pages/textarea"
 import { TokensPage } from "@/pages/tokens"
 
 /*
@@ -19,6 +22,9 @@ const pages: Record<string, ComponentType> = {
   switch: SwitchPage,
   tabs: TabsPage,
   collapsible: CollapsiblePage,
+  checkbox: CheckboxPage,
+  "radio-group": RadioGroupPage,
+  textarea: TextareaPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

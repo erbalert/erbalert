@@ -21,3 +21,9 @@
   --switch-off-hover: var(--nc-solid-grey-hover);
   --switch-border: var(--overlay-hover);
 }
+
+/* Checkbox and Radio (Figma nodes 94080:509302, 3. Checkbox Round). */
+:root {
+  --control-border: var(--nc-grey-periwinkle);
+  --control-hover: var(--nc-solid-grey-hover);
+}
