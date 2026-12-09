@@ -185,6 +185,14 @@ const items = [
     files: [ui("status")],
   },
   {
+    name: "accordion-shadcn",
+    type: "registry:ui",
+    title: "Accordion",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("accordion")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

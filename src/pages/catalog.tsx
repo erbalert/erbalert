@@ -4,6 +4,7 @@ import { ButtonPage } from "@/pages/button"
 import { CheckboxPage } from "@/pages/checkbox"
 import { CounterPage } from "@/pages/counter"
 import { CollapsiblePage } from "@/pages/collapsible"
+import { AccordionPage } from "@/pages/accordion"
 import { BadgePage } from "@/pages/badge"
 import { ChipPage } from "@/pages/chip"
 import { BreadcrumbsPage } from "@/pages/breadcrumbs"
@@ -59,6 +60,7 @@ const pages: Record<string, ComponentType> = {
   badge: BadgePage,
   chip: ChipPage,
   status: StatusPage,
+  accordion: AccordionPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
