@@ -13,6 +13,7 @@ import { HintPage } from "@/pages/hint"
 import { InputPage } from "@/pages/input"
 import { DialogPage } from "@/pages/dialog"
 import { LoaderPage } from "@/pages/loader"
+import { PanelPage } from "@/pages/panel"
 import { MenuPage } from "@/pages/menu"
 import { NotificationPage } from "@/pages/notification"
 import { PopupPage } from "@/pages/popup"
@@ -65,6 +66,7 @@ const pages: Record<string, ComponentType> = {
   accordion: AccordionPage,
   tree: TreePage,
   loader: LoaderPage,
+  panel: PanelPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

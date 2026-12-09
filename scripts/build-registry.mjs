@@ -209,6 +209,14 @@ const items = [
     files: [ui("loader")],
   },
   {
+    name: "panel-shadcn",
+    type: "registry:ui",
+    title: "Side, Bottom and Context Panel",
+    dependencies: [...cn, "radix-ui"],
+    registryDependencies: [item("tokens"), item("button-shadcn")],
+    files: [ui("panel"), asset("popover-close")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
