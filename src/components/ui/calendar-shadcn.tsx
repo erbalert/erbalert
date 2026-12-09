@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cn } from "cn"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, Clock } from "lucide-react"
 
 /*
  * Netcracker X 2.0 Calendar (page 22. Input / Calendar, "Calendar 2" 57503:547235, cells ".in/.Date New" 123742:47489, ".in/.Day").
@@ -11,7 +11,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
  * Click the title to see the months of the year, click again to see the years (ten at a time). `presets` adds a row of quick choices under a line.
  * Range (as in the guide): after the start is chosen the end is active at once; if the end comes before the start, they are swapped.
  * Keyboard on the grid: arrows move by day / week, PageUp / PageDown change the month, Home / End go to the start / end of the week, Enter or Space chooses.
- * Not built: the time input inside the calendar and the two-panel month and year views (one panel is shown).
+ * `time` adds the time field at the bottom (grey, 32px, "hh : mm" with a clock; used by Date&Time Picker): type digits, the colon is added.
+ * Not built: the two-panel month and year views (one panel is shown).
  */
 type Preset = { label: string; value: Date | [Date, Date] }
 
@@ -28,6 +29,10 @@ type CalendarShadcnProps = Omit<
   months?: 1 | 2
   presets?: Preset[]
   isDisabled?: (date: Date) => boolean
+  /** Shows the time field. "hh:mm" or "". */
+  time?: string
+  onTimeChange?: (time: string) => void
+  timeInputRef?: React.Ref<HTMLInputElement>
 }
 
 const WEEK = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
@@ -186,6 +191,9 @@ function CalendarShadcn({
   months = 1,
   presets,
   isDisabled,
+  time,
+  onTimeChange,
+  timeInputRef,
   className,
   ...props
 }: CalendarShadcnProps) {
@@ -201,8 +209,8 @@ function CalendarShadcn({
         : [null, null]
       : [current instanceof Date ? current : null, null]
   const [anchor, setAnchor] = React.useState<Date | null>(null)
-  const start = anchor ?? committedStart
-  const end = anchor ? null : committedEnd
+  const start = anchor ?? (committedStart ? day0(committedStart) : null)
+  const end = anchor ? null : committedEnd ? day0(committedEnd) : null
   const [view, setView] = React.useState<"days" | "months" | "years">("days")
   const [month, setMonth] = React.useState(() => {
     const base = defaultMonth ?? start ?? today
@@ -390,6 +398,31 @@ function CalendarShadcn({
           </div>
         )}
       </div>
+      {time !== undefined && view === "days" && (
+        <div className="px-5 pb-4">
+          <div className="flex h-8 items-center gap-2 rounded-md bg-field-filled px-3 focus-within:ring-1 focus-within:ring-primary focus-within:ring-inset">
+            <input
+              ref={timeInputRef}
+              aria-label="Time"
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder="hh : mm"
+              value={time}
+              onChange={(e) => {
+                const d = e.target.value.replace(/\D/g, "").slice(0, 4)
+                onTimeChange?.(
+                  d.length > 2 ? `${d.slice(0, 2)}:${d.slice(2)}` : d
+                )
+              }}
+              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            />
+            <Clock
+              className="size-5 shrink-0 text-secondary-foreground"
+              strokeWidth={1.5}
+            />
+          </div>
+        </div>
+      )}
       {presets && presets.length > 0 && (
         <div className="flex flex-wrap gap-x-1 gap-y-1 border-t border-border px-4 py-3">
           {presets.map((p) => (
