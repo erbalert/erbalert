@@ -145,6 +145,14 @@ const items = [
     files: [ui("menu"), asset("arrow-left"), asset("menu-collapse")],
   },
   {
+    name: "header-shadcn",
+    type: "registry:ui",
+    title: "Header",
+    dependencies: ["cn", "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("tooltip-shadcn")],
+    files: [ui("header"), asset("header-logo"), asset("header-home"), asset("header-plus"), asset("header-bell"), asset("header-cancel"), asset("header-cancel-active"), asset("header-more")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
