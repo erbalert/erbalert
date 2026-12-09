@@ -8,6 +8,7 @@ import { InputPage } from "@/pages/input"
 import { RadioGroupPage } from "@/pages/radio-group"
 import { SelectPage } from "@/pages/select"
 import { SwitchPage } from "@/pages/switch"
+import { SliderPage } from "@/pages/slider"
 import { TabsPage } from "@/pages/tabs"
 import { TextareaPage } from "@/pages/textarea"
 import { TokensPage } from "@/pages/tokens"
@@ -24,6 +25,7 @@ const pages: Record<string, ComponentType> = {
   tabs: TabsPage,
   collapsible: CollapsiblePage,
   checkbox: CheckboxPage,
+  slider: SliderPage,
   counter: CounterPage,
   "radio-group": RadioGroupPage,
   textarea: TextareaPage,

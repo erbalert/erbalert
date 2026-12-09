@@ -62,6 +62,11 @@
   --color-field-disabled-text: var(--field-disabled-text);
   --color-control-border: var(--control-border);
   --color-control-hover: var(--control-hover);
+  --color-slider-track: var(--slider-track);
+  --color-slider-track-hover: var(--slider-track-hover);
+  --color-slider-range-disabled: var(--slider-range-disabled);
+  --color-slider-mark-active: var(--slider-mark-active);
+  --color-slider-mark-label-off: var(--slider-mark-label-off);
   --color-switch-off: var(--switch-off);
   --color-switch-off-hover: var(--switch-off-hover);
   --color-switch-border: var(--switch-border);

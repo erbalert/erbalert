@@ -27,3 +27,12 @@
   --control-border: var(--nc-grey-periwinkle);
   --control-hover: var(--nc-solid-grey-hover);
 }
+
+/* Slider (Figma node 56847:543641). */
+:root {
+  --slider-track: var(--nc-solid-grey-idle, #f2f3f5);
+  --slider-track-hover: var(--nc-solid-grey-hover);
+  --slider-range-disabled: var(--nc-grey-london-fog);
+  --slider-mark-active: var(--nc-blue-denim);
+  --slider-mark-label-off: var(--nc-grey-niagara, #8f9eb4);
+}

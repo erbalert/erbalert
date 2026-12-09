@@ -97,6 +97,14 @@ const items = [
     files: [ui("counter")],
   },
   {
+    name: "slider-shadcn",
+    type: "registry:ui",
+    title: "Slider",
+    dependencies: ["cn", "radix-ui"],
+    registryDependencies: [item("tokens")],
+    files: [ui("slider")],
+  },
+  {
     name: "tabs-shadcn",
     type: "registry:ui",
     title: "Tabs",
