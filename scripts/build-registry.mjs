@@ -197,7 +197,7 @@ const items = [
     type: "registry:ui",
     title: "Tree",
     dependencies: [...cn, "lucide-react"],
-    registryDependencies: [item("tokens"), item("checkbox-shadcn"), item("tooltip-shadcn")],
+    registryDependencies: [item("tokens"), item("checkbox-shadcn"), item("tooltip-shadcn"), item("loader-shadcn")],
     files: [ui("tree")],
   },
   {
