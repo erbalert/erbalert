@@ -105,6 +105,14 @@ const items = [
     files: [ui("popup"), asset("popover-close"), asset("arrow-left"), asset("popup-warning")],
   },
   {
+    name: "notification-shadcn",
+    type: "registry:ui",
+    title: "Notification",
+    dependencies: ["cn"],
+    registryDependencies: [item("tokens")],
+    files: [ui("notification")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
