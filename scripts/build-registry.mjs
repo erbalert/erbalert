@@ -89,6 +89,14 @@ const items = [
     files: [ui("popover"), asset("popover-close")],
   },
   {
+    name: "dialog-shadcn",
+    type: "registry:ui",
+    title: "Dialog",
+    dependencies: ["cn", "radix-ui"],
+    registryDependencies: [item("tokens"), item("button-shadcn")],
+    files: [ui("dialog"), asset("popover-close"), asset("dialog-warning")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
