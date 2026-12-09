@@ -113,6 +113,14 @@ const items = [
     files: [ui("notification")],
   },
   {
+    name: "hint-shadcn",
+    type: "registry:ui",
+    title: "Hint",
+    dependencies: ["cn", "radix-ui"],
+    registryDependencies: [item("tokens"), item("button-shadcn")],
+    files: [ui("hint"), asset("popover-close")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

@@ -4,6 +4,7 @@ import { ButtonPage } from "@/pages/button"
 import { CheckboxPage } from "@/pages/checkbox"
 import { CounterPage } from "@/pages/counter"
 import { CollapsiblePage } from "@/pages/collapsible"
+import { HintPage } from "@/pages/hint"
 import { InputPage } from "@/pages/input"
 import { DialogPage } from "@/pages/dialog"
 import { NotificationPage } from "@/pages/notification"
@@ -41,6 +42,7 @@ const pages: Record<string, ComponentType> = {
   dialog: DialogPage,
   popup: PopupPage,
   notification: NotificationPage,
+  hint: HintPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
