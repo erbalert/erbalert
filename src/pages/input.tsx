@@ -71,6 +71,22 @@ export function InputPage() {
       </section>
 
       <section>
+        <h2 className={heading}>Тултип валидации</h2>
+        <div className="flex flex-col gap-6">
+          <InputShadcn containerClassName="w-[200px]" label="Name" required error errorTooltip="This field is required" />
+          <InputShadcn
+            containerClassName="w-[200px]"
+            label="Name"
+            required
+            error
+            defaultValue="123"
+            errorTooltip={{ title: "Invalid Format", message: "Account number must be\n8 or 10 numeric characters" }}
+          />
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">Наведите курсор на поле или перейдите в него Tab.</p>
+      </section>
+
+      <section>
         <h2 className={heading}>Кнопка очистки и пароль</h2>
         <div className="grid grid-cols-3 gap-5">
           <InputShadcn label="First Name" clearable defaultValue="Konstantin" />

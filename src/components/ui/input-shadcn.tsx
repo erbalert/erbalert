@@ -7,6 +7,7 @@ import clearIcon from "@/assets/figma/input-clear.svg"
 import eyeIcon from "@/assets/figma/input-eye.svg"
 import eyeOffIcon from "@/assets/figma/input-eye-off.svg"
 import lockIcon from "@/assets/figma/input-lock.svg"
+import { TooltipContentShadcn, TooltipShadcn, TooltipTriggerShadcn } from "@/components/ui/tooltip-shadcn"
 
 /*
  * Netcracker X 2.0 Text Input (nodes 116922:61803 filled, 116941:63790 outlined).
@@ -15,7 +16,9 @@ import lockIcon from "@/assets/figma/input-lock.svg"
  * State comes from props (error, disabled, readOnly) and the browser (hover, focus).
  * clearable: a clear button shows while the field has a value and is hovered or focused.
  * type="password": an eye button shows or hides the text (reachable with the keyboard).
- * Not built yet: autocomplete list, validation tooltip, tooltip for cut-off labels.
+ * errorTooltip: with error set, hovering or focusing the field shows an error Tooltip on the right ("Validation Tooltip" in Figma).
+ *   A string is the one-line form; { title, message } adds a bold title. Radix flips it to the left when there is no room.
+ * Not built yet: autocomplete list, tooltip for cut-off labels.
  */
 const fieldVariants = cva(
   [
@@ -56,6 +59,8 @@ type InputShadcnProps = Omit<React.ComponentProps<"input">, "size"> &
     error?: boolean
     /** Helper text under the field; red when error is set. */
     hint?: React.ReactNode
+    /** Error Tooltip next to the field; shown only while error is set. */
+    errorTooltip?: string | { title?: string; message: React.ReactNode }
     /** Show a clear button while there is a value. */
     clearable?: boolean
     /** Text before the value, for example "$". Shown only while there is a value. */
@@ -68,12 +73,38 @@ type InputShadcnProps = Omit<React.ComponentProps<"input">, "size"> &
     containerClassName?: string
   }
 
+type ErrorTip = { title?: string; message: React.ReactNode } | null
+
+function FieldTooltip({ tip, children }: { tip: ErrorTip; children: React.ReactElement }) {
+  // Open while the pointer is over the field or the focus is inside it (a click must not close it, as Radix does by default).
+  const [hover, setHover] = React.useState(false)
+  const [focus, setFocus] = React.useState(false)
+  if (!tip) return children
+  return (
+    <TooltipShadcn open={hover || focus}>
+      <TooltipTriggerShadcn
+        asChild
+        onPointerEnter={() => setHover(true)}
+        onPointerLeave={() => setHover(false)}
+        onFocus={() => setFocus(true)}
+        onBlur={() => setFocus(false)}
+      >
+        {children}
+      </TooltipTriggerShadcn>
+      <TooltipContentShadcn variant="error" side="right" align="center" title={tip.title}>
+        {tip.message}
+      </TooltipContentShadcn>
+    </TooltipShadcn>
+  )
+}
+
 function InputShadcn({
   variant,
   size = "md",
   label,
   error = false,
   hint,
+  errorTooltip,
   prefix,
   postfix,
   icon,
@@ -107,8 +138,10 @@ function InputShadcn({
   const iconButton =
     "hidden size-6 -m-0.5 shrink-0 cursor-pointer items-center justify-center rounded-[4px] outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-field-icon-focus"
 
+  const tip = error && errorTooltip ? (typeof errorTooltip === "string" ? { message: errorTooltip } : errorTooltip) : null
   return (
     <div data-slot="input" className={cn("flex w-full flex-col gap-1", containerClassName)}>
+      <FieldTooltip tip={tip}>
       <div
         className={fieldVariants({ variant, size })}
         data-error={error || undefined}
@@ -186,6 +219,7 @@ function InputShadcn({
         {error && <img alt="" src={errorIcon} className="size-5 shrink-0" />}
         {readOnly && !error && <img alt="" src={lockIcon} className="size-5 shrink-0" />}
       </div>
+      </FieldTooltip>
       {hint && (
         <p id={hintId} className={cn("px-3 text-2xs leading-[14px] tracking-[0.03em] text-muted-foreground", error && "text-destructive")}>
           {hint}

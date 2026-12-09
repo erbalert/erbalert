@@ -45,8 +45,8 @@ const items = [
     type: "registry:ui",
     title: "Input",
     dependencies: [...cn, "lucide-react"],
-    registryDependencies: [item("tokens")],
-    files: [ui("input"), asset("input-error")],
+    registryDependencies: [item("tokens"), item("tooltip-shadcn")],
+    files: [ui("input"), asset("input-error"), asset("input-clear"), asset("input-eye"), asset("input-eye-off"), asset("input-lock")],
   },
   {
     name: "select-shadcn",
@@ -71,6 +71,14 @@ const items = [
     dependencies: ["cn", "radix-ui", "class-variance-authority"],
     registryDependencies: [item("tokens")],
     files: [ui("segmented")],
+  },
+  {
+    name: "tooltip-shadcn",
+    type: "registry:ui",
+    title: "Tooltip",
+    dependencies: ["cn", "radix-ui", "class-variance-authority"],
+    registryDependencies: [item("tokens")],
+    files: [ui("tooltip")],
   },
   {
     name: "checkbox-shadcn",

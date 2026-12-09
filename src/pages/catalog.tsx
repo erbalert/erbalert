@@ -12,6 +12,7 @@ import { SwitchPage } from "@/pages/switch"
 import { SliderPage } from "@/pages/slider"
 import { TabsPage } from "@/pages/tabs"
 import { TextareaPage } from "@/pages/textarea"
+import { TooltipPage } from "@/pages/tooltip"
 import { TokensPage } from "@/pages/tokens"
 
 /*
@@ -31,6 +32,7 @@ const pages: Record<string, ComponentType> = {
   "radio-group": RadioGroupPage,
   textarea: TextareaPage,
   segmented: SegmentedPage,
+  tooltip: TooltipPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
