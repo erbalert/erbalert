@@ -153,6 +153,14 @@ const items = [
     files: [ui("header"), asset("header-logo"), asset("header-home"), asset("header-plus"), asset("header-bell"), asset("header-cancel"), asset("header-cancel-active"), asset("header-more")],
   },
   {
+    name: "wizard-shadcn",
+    type: "registry:ui",
+    title: "Wizard",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("wizard")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
