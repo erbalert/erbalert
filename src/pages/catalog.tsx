@@ -18,6 +18,7 @@ import { PaginationPage } from "@/pages/pagination"
 import { PopoverPage } from "@/pages/popover"
 import { RadioGroupPage } from "@/pages/radio-group"
 import { SegmentedPage } from "@/pages/segmented"
+import { StatusPage } from "@/pages/status"
 import { SelectPage } from "@/pages/select"
 import { SwitchPage } from "@/pages/switch"
 import { SliderPage } from "@/pages/slider"
@@ -57,6 +58,7 @@ const pages: Record<string, ComponentType> = {
   wizard: WizardPage,
   badge: BadgePage,
   chip: ChipPage,
+  status: StatusPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

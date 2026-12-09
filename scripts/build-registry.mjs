@@ -177,6 +177,14 @@ const items = [
     files: [ui("chip")],
   },
   {
+    name: "status-shadcn",
+    type: "registry:ui",
+    title: "Status",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens"), item("tooltip-shadcn")],
+    files: [ui("status")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
