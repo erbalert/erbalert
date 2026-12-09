@@ -10,6 +10,7 @@ import { inputShadcnVariants } from "@/components/ui/input-shadcn"
  * Same field as Text Input: variants, label that floats, states, tokens.
  * hugContent: starts at 44px and grows with the text (Figma "Hug Content = On").
  * Default (fixed): 142px tall with a resize handle and scrolling.
+ * The resize handle is the three dots from Figma (4px from the outer corner), drawn over the native handle.
  * readOnly shows the lock icon, error shows the error icon; disabled fades the field to 50%.
  */
 type TextareaShadcnProps = React.ComponentProps<"textarea"> & {
@@ -53,7 +54,7 @@ function TextareaShadcn({
         data-disabled={disabled || undefined}
         data-readonly={readOnly || undefined}
       >
-        <div className={cn("relative min-w-0 flex-1", !hugContent && "h-full")}>
+        <div className={cn("relative -mx-[11px] min-w-0 flex-1", !hugContent && "h-full")}>
           <textarea
             id={inputId}
             disabled={disabled}
@@ -66,7 +67,8 @@ function TextareaShadcn({
             className={cn(
               "peer block w-full bg-transparent text-sm leading-5 text-foreground outline-none",
               "placeholder:text-muted-foreground disabled:cursor-not-allowed",
-              hugContent ? "field-sizing-content resize-none" : "h-full resize-y",
+              hugContent ? "field-sizing-content resize-none" : "textarea-resizer h-full resize-y",
+              "px-[11px]", (error || readOnly) && "pr-10",
               label ? "pt-[19px] pb-[5px]" : "py-3",
               className
             )}
@@ -76,7 +78,7 @@ function TextareaShadcn({
             <label
               htmlFor={inputId}
               className={cn(
-                "pointer-events-none absolute top-[5px] left-0 truncate text-2xs leading-[14px] tracking-[0.03em] text-muted-foreground transition-[top,font-size,line-height] duration-100",
+                "pointer-events-none absolute top-[5px] left-[11px] truncate text-2xs leading-[14px] tracking-[0.03em] text-muted-foreground transition-[top,font-size,line-height] duration-100",
                 "peer-focus:text-primary group-data-error/field:text-destructive group-data-error/field:peer-focus:text-destructive",
                 "peer-placeholder-shown:peer-not-focus:top-3 peer-placeholder-shown:peer-not-focus:text-sm peer-placeholder-shown:peer-not-focus:leading-5 peer-placeholder-shown:peer-not-focus:tracking-normal"
               )}
@@ -89,9 +91,9 @@ function TextareaShadcn({
           )}
         </div>
         {error ? (
-          <img alt="" src={errorIcon} className="mt-3 size-5 shrink-0" />
+          <img alt="" src={errorIcon} className="absolute top-3 right-[11px] size-5" />
         ) : (
-          readOnly && <Lock aria-hidden strokeWidth={1.5} className="mt-3 size-5 shrink-0 text-secondary-foreground" />
+          readOnly && <Lock aria-hidden strokeWidth={1.5} className="absolute top-3 right-[11px] size-5 text-secondary-foreground" />
         )}
       </div>
       {hint && (
