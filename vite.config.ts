@@ -5,6 +5,8 @@ import { defineConfig } from "vite"
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative paths, so the site works under a GitHub Pages sub-path.
+  base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

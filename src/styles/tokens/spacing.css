@@ -1,0 +1,21 @@
+/*
+ * Netcracker X 2.0, page "Spacing" (node 70748:480097).
+ * Minimum step 4px. Scale: 0, 4, 8, 12, 16, 20, 24, 32.
+ * In Tailwind these are the steps 0, 1, 2, 3, 4, 5, 6, 8: p-3 is 12px, gap-6 is 24px.
+ * Larger values are allowed where layout needs them. A component's total height stays a multiple of 4.
+ */
+@theme {
+  --spacing: 0.25rem;
+}
+
+/* The same scale by pixel value, for plain CSS. */
+:root {
+  --space-0: 0;
+  --space-4: calc(var(--spacing) * 1);
+  --space-8: calc(var(--spacing) * 2);
+  --space-12: calc(var(--spacing) * 3);
+  --space-16: calc(var(--spacing) * 4);
+  --space-20: calc(var(--spacing) * 5);
+  --space-24: calc(var(--spacing) * 6);
+  --space-32: calc(var(--spacing) * 8);
+}

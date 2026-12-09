@@ -1,0 +1,66 @@
+/*
+ * Level 2: what a value is for. A new brand or dark theme changes only this file.
+ * Names without a prefix are the ones shadcn components expect.
+ */
+:root {
+  --background: var(--nc-calcium);
+  --foreground: var(--nc-octopus-ink);
+  --card: var(--nc-calcium);
+  --card-foreground: var(--nc-octopus-ink);
+  --popover: var(--nc-calcium);
+  --popover-foreground: var(--nc-octopus-ink);
+  --canvas: var(--nc-grey-cloud);
+
+  --primary: var(--nc-blue-sonic);
+  --primary-hover: var(--nc-blue-hover);
+  --primary-active: var(--nc-blue-pressed);
+  --primary-subtle-hover: var(--nc-blue-tint-hover);
+  --primary-subtle-active: var(--nc-blue-tint-pressed);
+  --primary-foreground: var(--nc-calcium);
+  --primary-border-subtle: var(--nc-blue-iceberg);
+
+  --secondary: var(--nc-solid-grey);
+  --secondary-foreground: var(--nc-grey-magnet);
+  --muted: var(--nc-solid-grey);
+  --muted-foreground: var(--nc-grey-pigeon);
+  --accent: var(--nc-solid-grey);
+  --accent-foreground: var(--nc-grey-magnet);
+
+  --surface-hover: var(--nc-solid-white-hover);
+  --surface-active: var(--nc-solid-white-pressed);
+  --overlay-hover: var(--nc-grey-transp-hover);
+  --overlay-active: var(--nc-grey-transp-pressed);
+
+  --destructive: var(--nc-red-amarant);
+  /* Figma shows no hover or pressed for red and green: derived by darkening. */
+  --destructive-hover: color-mix(in srgb, var(--destructive), black 10%);
+  --destructive-active: color-mix(in srgb, var(--destructive), black 22%);
+  --success-hover: color-mix(in srgb, var(--success), black 10%);
+  --success-active: color-mix(in srgb, var(--success), black 22%);
+  --destructive-subtle: var(--nc-red-rose-quartz);
+  --success: var(--nc-green-pigment);
+  --success-subtle: var(--nc-solid-green);
+  --warning: var(--nc-yellow-diamond);
+  --warning-subtle: var(--nc-yellow-sand);
+  --info: var(--nc-blue-winter-sky);
+  --info-subtle: var(--nc-blue-iceberg);
+
+  --border: var(--nc-grey-london-fog);
+  --input: var(--nc-grey-london-fog);
+  --ring: var(--nc-blue-cobalt);
+
+  --sidebar: var(--canvas);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --chart-1: var(--nc-blue-sonic);
+  --chart-2: var(--nc-green-pigment);
+  --chart-3: var(--nc-yellow-diamond);
+  --chart-4: var(--nc-red-amarant);
+  --chart-5: var(--nc-blue-winter-sky);
+}

@@ -1,0 +1,23 @@
+/* Level 3: only where a semantic token cannot express the role. */
+:root {
+  --bubble-user: var(--nc-solid-blue);
+  --bubble-agent: var(--nc-solid-bg);
+  --bubble-answer: var(--success-subtle);
+}
+
+/* Field: Text Input and Text Input Outlined (Figma nodes 116922:61803, 116941:63790). */
+:root {
+  --field-filled: var(--secondary);
+  /* Figma shows disabled filled lighter than idle; exact value not exposed, so derived. */
+  --field-filled-disabled: color-mix(in srgb, var(--secondary) 45%, white);
+  --field-border: var(--nc-grey-periwinkle);
+  --field-border-hover: var(--nc-grey-niagara);
+  --field-disabled-text: var(--nc-grey-periwinkle);
+}
+
+/* Switch (Figma node 94795:511602). The on state uses primary and primary-hover. */
+:root {
+  --switch-off: var(--secondary);
+  --switch-off-hover: var(--nc-solid-grey-hover);
+  --switch-border: var(--overlay-hover);
+}

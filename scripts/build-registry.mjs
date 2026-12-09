@@ -1,0 +1,97 @@
+// Builds the shadcn registry into public/r. Teams install with:
+//   npx shadcn add <REGISTRY_URL>/r/button-shadcn.json
+// REGISTRY_URL is where the site is hosted (GitHub Pages sets it in the workflow).
+import { spawnSync } from "node:child_process"
+import fs from "node:fs"
+import path from "node:path"
+
+const root = path.resolve(import.meta.dirname, "..")
+const url = (process.env.REGISTRY_URL ?? "http://localhost:4173").replace(/\/$/, "")
+const item = (name) => `${url}/r/${name}.json`
+
+const ui = (name) => ({ path: `src/components/ui/${name}-shadcn.tsx`, type: "registry:ui" })
+const asset = (name) => ({
+  path: `src/assets/figma/${name}.svg`,
+  type: "registry:file",
+  target: `src/assets/figma/${name}.svg`,
+})
+const token = (name) => ({
+  path: `src/styles/tokens/${name}.css`,
+  type: "registry:file",
+  target: `src/styles/tokens/${name}.css`,
+})
+const cn = ["cn", "class-variance-authority"]
+
+const items = [
+  {
+    name: "tokens",
+    type: "registry:file",
+    title: "Netcracker X tokens",
+    description:
+      "Colors, typography, spacing and shadows. After adding, add the line @import ./styles/tokens/index.css to your main CSS file, after tailwindcss and tw-animate-css.",
+    dependencies: ["tw-animate-css", "inter-ui", "@fontsource-variable/roboto-mono"],
+    files: ["index", "primitives", "semantic", "components", "theme", "typography", "spacing"].map(token),
+  },
+  {
+    name: "button-shadcn",
+    type: "registry:ui",
+    title: "Button",
+    dependencies: [...cn, "radix-ui"],
+    registryDependencies: [item("tokens")],
+    files: [ui("button")],
+  },
+  {
+    name: "input-shadcn",
+    type: "registry:ui",
+    title: "Input",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("input"), asset("input-error")],
+  },
+  {
+    name: "select-shadcn",
+    type: "registry:ui",
+    title: "Select",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("input-shadcn")],
+    files: [ui("select"), asset("select-chevron-down")],
+  },
+  {
+    name: "switch-shadcn",
+    type: "registry:ui",
+    title: "Switch",
+    dependencies: ["cn", "radix-ui"],
+    registryDependencies: [item("tokens")],
+    files: [ui("switch")],
+  },
+  {
+    name: "tabs-shadcn",
+    type: "registry:ui",
+    title: "Tabs",
+    description: "shadcn default styling, not yet tuned to Netcracker X.",
+    dependencies: [...cn, "radix-ui"],
+    registryDependencies: [item("tokens")],
+    files: [ui("tabs")],
+  },
+  {
+    name: "collapsible-shadcn",
+    type: "registry:ui",
+    title: "Collapsible",
+    dependencies: ["radix-ui"],
+    files: [ui("collapsible")],
+  },
+]
+
+const registry = {
+  $schema: "https://ui.shadcn.com/schema/registry.json",
+  name: "netcracker-x",
+  homepage: url,
+  items,
+}
+
+const registryFile = path.join(root, "registry.json")
+fs.writeFileSync(registryFile, JSON.stringify(registry, null, 2) + "\n")
+
+const result = spawnSync("npx", ["shadcn", "build"], { cwd: root, stdio: "inherit" })
+fs.rmSync(registryFile, { force: true })
+process.exit(result.status ?? 1)

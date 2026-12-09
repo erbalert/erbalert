@@ -1,0 +1,52 @@
+/*
+ * Netcracker X 2.0, page "Typography" (node 42902:371816).
+ * Sizes are in rem of a 16px root (13px = 0.8125rem); letter spacing in em, as the percentages in Figma.
+ * Weights: font-normal for body text, font-medium for subheads, font-semibold for headers.
+ */
+@theme inline {
+  --font-sans: "InterVariable", "Noto Sans JP", "Noto Sans Arabic", sans-serif;
+  --font-mono: "Roboto Mono Variable", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-2xs--line-height: 0.875rem;
+  --text-2xs--letter-spacing: 0.03em;
+
+  --text-xs: 0.75rem; /* 12 */
+  --text-xs--line-height: 1rem;
+  --text-xs--letter-spacing: 0em;
+
+  --text-sm: 0.8125rem; /* 13, the base UI size */
+  --text-sm--line-height: 1.25rem;
+  --text-sm--letter-spacing: -0.0025em;
+
+  --text-base: 0.9375rem; /* 15 */
+  --text-base--line-height: 1.375rem;
+  --text-base--letter-spacing: -0.009em;
+
+  --text-lg: 1.125rem; /* 18 */
+  --text-lg--line-height: 1.75rem;
+  --text-lg--letter-spacing: -0.014em;
+
+  --text-xl: 1.25rem; /* 20 */
+  --text-xl--line-height: 1.75rem;
+  --text-xl--letter-spacing: -0.017em;
+
+  --text-2xl: 1.5rem; /* 24 */
+  --text-2xl--line-height: 2rem;
+  --text-2xl--letter-spacing: -0.019em;
+
+  --text-3xl: 2rem; /* 32 */
+  --text-3xl--line-height: 2.5rem;
+  --text-3xl--letter-spacing: -0.021em;
+}
+
+/* "Mono Numbers" styles: Inter with fixed-width digits, for columns of figures. Sizes 12, 13, 15. */
+@utility numeric {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.03em;
+
+  &.text-base {
+    letter-spacing: -0.04em;
+  }
+}

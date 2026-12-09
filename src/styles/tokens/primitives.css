@@ -1,0 +1,48 @@
+/*
+ * Level 1: raw values. Components never use these directly, only through semantic.css.
+ * Names follow the variables of Netcracker X 2.0, page "Colors" (node 14553:5260).
+ */
+:root {
+  --nc-blue-naval: #002b80;
+  --nc-blue-cobalt: #003ab8;
+  --nc-blue-denim: #0054e5;
+  --nc-blue-sonic: #0068ff;
+  --nc-blue-winter-sky: #4fc0f8;
+  --nc-blue-frost: #acdafa;
+  --nc-blue-iceberg: #d6edff;
+
+  --nc-grey-magnet: #353c4e;
+  --nc-grey-pigeon: #626d82;
+  --nc-grey-niagara: #8f9eb4;
+  --nc-grey-periwinkle: #b4bfcf;
+  --nc-grey-london-fog: #d5dce3;
+  --nc-grey-smoke: #edf1f5;
+  --nc-grey-cloud: #f5f5fa;
+
+  --nc-green-pigment: #00bb5b;
+  --nc-green-mint: #98ff98;
+  --nc-red-amarant: #ff5260;
+  --nc-red-rose-quartz: #ffc8c1;
+  --nc-yellow-diamond: #ffb02e;
+  --nc-yellow-sand: #ffea9f;
+
+  --nc-octopus-ink: #000000;
+  --nc-calcium: #ffffff;
+
+  /* Not on the "Colors" page: taken from the Playground screen. */
+  --nc-solid-grey: #f2f3f5;
+  --nc-solid-grey-hover: #ecedef;
+  --nc-solid-bg: #f8f9fa;
+  --nc-solid-blue: #d0ebff;
+  --nc-solid-green: #d3f9d8;
+
+  /* Button states, "For Elements" variables of the Button page (node 55495:378320). */
+  --nc-blue-hover: #0053f1;
+  --nc-blue-pressed: #0034c3;
+  --nc-blue-tint-hover: #ecf4ff;
+  --nc-blue-tint-pressed: #d9e8ff;
+  --nc-solid-white-hover: #f9f9f9;
+  --nc-solid-white-pressed: #e6e7ea;
+  --nc-grey-transp-hover: rgb(46 58 82 / 0.09);
+  --nc-grey-transp-pressed: rgb(46 58 82 / 0.12);
+}
