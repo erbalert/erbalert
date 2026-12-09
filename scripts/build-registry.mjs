@@ -225,6 +225,14 @@ const items = [
     files: [ui("calendar")],
   },
   {
+    name: "date-picker-shadcn",
+    type: "registry:ui",
+    title: "Date Picker",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("input-shadcn"), item("calendar-shadcn")],
+    files: [ui("date-picker")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
