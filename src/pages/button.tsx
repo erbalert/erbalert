@@ -69,6 +69,27 @@ export function ButtonPage() {
       </section>
 
       <section>
+        <h2 className={heading}>Цвета для каждого типа (Hover и Pressed показаны классами)</h2>
+        <div className="grid grid-cols-[100px_repeat(5,1fr)] items-center justify-items-start gap-y-3">
+          {["variant", "default", "danger", "success", "neutral", "primary"].map((title) => (
+            <span key={title} className={caption}>
+              {title}
+            </span>
+          ))}
+          {(["primary", "secondary", "outline", "light", "text"] as const).map((name) => (
+            <div key={name} className="contents">
+              <span>{name}</span>
+              {(["default", "danger", "success", "neutral", "primary"] as const).map((tone) => (
+                <ButtonShadcn key={tone} variant={name} tone={tone}>
+                  Button
+                </ButtonShadcn>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
         <h2 className={heading}>С иконкой, только иконка, выпадающая</h2>
         <div className={row}>
           <ButtonShadcn variant="light">

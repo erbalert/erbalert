@@ -39,7 +39,7 @@ function SwitchShadcn({
         data-mixed={mixed || undefined}
         className={cn(
           "peer relative inline-flex shrink-0 items-center rounded-full border px-px transition-colors outline-none",
-          "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+          "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "data-unchecked:border-switch-border data-unchecked:bg-switch-off group-hover/sw:not-data-disabled:data-unchecked:bg-switch-off-hover",
           "data-checked:border-transparent data-checked:bg-primary group-hover/sw:not-data-disabled:data-checked:bg-primary-hover",
           "data-mixed:border-transparent data-mixed:bg-primary",

@@ -32,11 +32,14 @@
   --overlay-active: var(--nc-grey-transp-pressed);
 
   --destructive: var(--nc-red-amarant);
-  /* Figma shows no hover or pressed for red and green: derived by darkening. */
-  --destructive-hover: color-mix(in srgb, var(--destructive), black 10%);
-  --destructive-active: color-mix(in srgb, var(--destructive), black 22%);
-  --success-hover: color-mix(in srgb, var(--success), black 10%);
-  --success-active: color-mix(in srgb, var(--success), black 22%);
+  --destructive-hover: var(--nc-red-hover);
+  --destructive-active: var(--nc-red-pressed);
+  --destructive-subtle-hover: var(--nc-red-tint-hover);
+  --destructive-subtle-active: var(--nc-red-tint-pressed);
+  --success-hover: var(--nc-green-hover);
+  --success-active: var(--nc-green-pressed);
+  --success-subtle-hover: var(--nc-green-tint-hover);
+  --success-subtle-active: var(--nc-green-tint-pressed);
   --destructive-subtle: var(--nc-red-rose-quartz);
   --success: var(--nc-green-pigment);
   --success-subtle: var(--nc-solid-green);

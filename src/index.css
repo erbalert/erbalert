@@ -4,6 +4,8 @@
 @import "./styles/tokens/index.css";
 
 @custom-variant dark (&:is(.dark *));
+/* A field is "focused" while the field itself or the input inside has focus, but not when keyboard focus is on a button inside it (clear, show password). */
+@custom-variant field-focus (&:focus-within:not(:has(button:focus-visible)));
 
 @layer base {
   * {

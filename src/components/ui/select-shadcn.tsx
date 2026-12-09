@@ -6,7 +6,7 @@ import type { VariantProps } from "class-variance-authority"
 
 import chevronIcon from "@/assets/figma/select-chevron-down.svg"
 import errorIcon from "@/assets/figma/input-error.svg"
-import { inputShadcnVariants } from "@/components/ui/input-shadcn"
+import { inputShadcnVariants, RequiredMark } from "@/components/ui/input-shadcn"
 
 /*
  * Netcracker X 2.0 Select (node 116941:79458 filled, 116941:80387 outlined) and its droplist
@@ -87,14 +87,14 @@ function SelectTriggerShadcn({
             <span
               className={cn(
                 "pointer-events-none absolute left-0 truncate text-muted-foreground transition-[top,font-size,line-height] duration-100",
-                "group-data-[state=open]/field:text-primary group-data-error/field:text-destructive",
+                "group-data-error/field:text-destructive",
                 floats
-                  ? "top-1 text-2xs leading-[14px] tracking-[0.03em] group-data-placeholder/field:group-not-data-[state=open]/field:top-[10px] group-data-placeholder/field:group-not-data-[state=open]/field:text-sm group-data-placeholder/field:group-not-data-[state=open]/field:leading-5 group-data-placeholder/field:group-not-data-[state=open]/field:tracking-normal"
-                  : "top-1/2 -translate-y-1/2 text-sm leading-5 group-not-data-placeholder/field:hidden"
+                  ? "top-1 text-2xs leading-[14px] tracking-[0.03em] [--star:currentColor] group-data-[state=open]/field:text-primary group-data-error/field:group-data-[state=open]/field:text-destructive group-data-placeholder/field:group-not-data-[state=open]/field:top-[11px] group-data-placeholder/field:group-not-data-[state=open]/field:text-sm group-data-placeholder/field:group-not-data-[state=open]/field:leading-5 group-data-placeholder/field:group-not-data-[state=open]/field:tracking-[-0.0025em] group-data-placeholder/field:group-not-data-[state=open]/field:[--star:var(--destructive)]"
+                  : "top-1/2 -translate-y-1/2 text-sm leading-5 [--star:var(--destructive)] group-not-data-placeholder/field:hidden"
               )}
             >
               {label}
-              {required && <span className="ml-px align-top text-[10px] text-destructive">*</span>}
+              {required && <RequiredMark />}
             </span>
           )}
           <span

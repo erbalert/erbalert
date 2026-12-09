@@ -64,6 +64,9 @@ export function InputPage() {
           <InputShadcn label="Weight" postfix="kg" hint="Hint text" />
           <InputShadcn label="Email" error hint="Error text" defaultValue="name@" />
           <InputShadcn size="sm" placeholder="Без label" />
+          <InputShadcn label="Cost" prefix="$" postfix="USD" defaultValue="999.999" />
+          <InputShadcn label="Cost" prefix="$" postfix="USD" defaultValue="999.999" readOnly />
+          <InputShadcn size="sm" prefix="$" defaultValue="Text" />
         </div>
       </section>
 

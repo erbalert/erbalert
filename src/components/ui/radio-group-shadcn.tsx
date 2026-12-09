@@ -67,17 +67,24 @@ function RadioGroupItemShadcn({
         aria-invalid={error || undefined}
         className={cn(
           "group/ri flex shrink-0 items-center justify-center rounded-full border transition-colors outline-none",
-          "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+          "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "border-control-border bg-background group-hover/rb:not-data-disabled:bg-control-hover",
           "data-[state=checked]:border-primary data-[state=checked]:bg-primary group-hover/rb:not-data-disabled:data-[state=checked]:border-primary-hover group-hover/rb:not-data-disabled:data-[state=checked]:bg-primary-hover",
           "aria-invalid:border-2 aria-invalid:border-destructive group-data-error/rg:border-2 group-data-error/rg:border-destructive",
+          // Figma: the hover fill with an error is the lighter grey.
+          "group-hover/rb:not-data-disabled:aria-invalid:bg-secondary group-hover/rb:not-data-disabled:group-data-error/rg:bg-secondary",
           "data-disabled:border-control-border! data-disabled:bg-secondary!",
           size === "md" ? "mt-0.5 size-4" : "mt-px size-3.5",
           className
         )}
         {...props}
       >
-        <RadioGroupPrimitive.Indicator className="block size-1.5 rounded-full bg-primary-foreground group-data-disabled/ri:bg-muted-foreground" />
+        <RadioGroupPrimitive.Indicator
+          className={cn(
+            "block rounded-full bg-primary-foreground group-data-disabled/ri:bg-control-mark-disabled",
+            size === "md" ? "size-1.5" : "size-[5px]"
+          )}
+        />
       </RadioGroupPrimitive.Item>
       {label && <span className="whitespace-nowrap">{label}</span>}
     </label>

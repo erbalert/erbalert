@@ -13,6 +13,8 @@
   --field-border: var(--nc-grey-periwinkle);
   --field-border-hover: var(--nc-grey-niagara);
   --field-disabled-text: var(--nc-grey-periwinkle);
+  /* Keyboard focus ring on the icon buttons inside a field (clear, show password). */
+  --field-icon-focus: var(--nc-blue-denim);
 }
 
 /* Switch (Figma node 94795:511602). The on state uses primary and primary-hover. */
@@ -26,6 +28,8 @@
 :root {
   --control-border: var(--nc-grey-periwinkle);
   --control-hover: var(--nc-solid-grey-hover);
+  /* Check mark, dash and radio dot of a disabled control. */
+  --control-mark-disabled: var(--nc-grey-niagara);
 }
 
 /* Slider (Figma node 56847:543641). */

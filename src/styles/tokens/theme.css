@@ -36,6 +36,10 @@
   --color-destructive-active: var(--destructive-active);
   --color-success-hover: var(--success-hover);
   --color-success-active: var(--success-active);
+  --color-destructive-subtle-hover: var(--destructive-subtle-hover);
+  --color-destructive-subtle-active: var(--destructive-subtle-active);
+  --color-success-subtle-hover: var(--success-subtle-hover);
+  --color-success-subtle-active: var(--success-subtle-active);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -60,8 +64,10 @@
   --color-field-border: var(--field-border);
   --color-field-border-hover: var(--field-border-hover);
   --color-field-disabled-text: var(--field-disabled-text);
+  --color-field-icon-focus: var(--field-icon-focus);
   --color-control-border: var(--control-border);
   --color-control-hover: var(--control-hover);
+  --color-control-mark-disabled: var(--control-mark-disabled);
   --color-slider-track: var(--slider-track);
   --color-slider-track-hover: var(--slider-track-hover);
   --color-slider-range-disabled: var(--slider-range-disabled);
@@ -83,5 +89,7 @@
   --shadow-control: 0 2px 4px #0000000d;
   --shadow-card: 0 0 1px #070d1a33, 0 4px 4px #040a1505, 0 1px 1px #040a150f, 0 3px 10px #040c1d05, 0 0 1px #070d1a1a, 0 0 1px #070d1a0a;
   --shadow-popover: 0 0 2px #00000033, 0 6px 20px #00000026;
+  --shadow-slider-thumb: 0 0 1px #070d1a45, 0 3px 5px #040c1d1a, 0 1px 1px #040a150a, 0 -1px 2px #040a150d;
+  --shadow-slider-thumb-disabled: 0 0 1px #070d1a14, 0 3px 5px #040c1d08, 0 1px 1px #040a1503, 0 -1px 2px #040a1503;
   --shadow-raised: 0 1px 1px #040a150a, 0 3px 14px #040c1d17, 0 0 1px #070d1a45;
 }

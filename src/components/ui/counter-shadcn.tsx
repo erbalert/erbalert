@@ -1,16 +1,19 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Minus, Plus } from "lucide-react"
 import { cn } from "cn"
+
+import minusIcon from "@/assets/figma/counter-minus.svg"
+import plusIcon from "@/assets/figma/counter-plus.svg"
 
 /*
  * Netcracker X 2.0 Counter (node 38847:154016, sets 1. Counter and 2. Counter Outlined).
  * variant: filled, outline. size: sm (32), md (44), lg (50). The label is shown in md and lg.
+ * The number uses the "Mono Numbers" style (tabular digits, -3% tracking, -4% at 15px).
  * Controlled (value, onValueChange) or uncontrolled (defaultValue); min, max and step clamp the value.
  */
 const counterVariants = cva(
   [
-    "group/field relative flex w-full items-center gap-1.5 rounded-md border px-2.5 transition-colors",
+    "group/field relative flex w-full items-center gap-1.5 rounded-md border px-[9px] transition-colors",
     "not-focus-within:not-data-disabled:hover:border-field-border-hover",
     "focus-within:border-primary focus-within:ring-1 focus-within:ring-primary focus-within:ring-inset",
     "data-disabled:opacity-50",
@@ -81,7 +84,7 @@ function CounterShadcn({
           onClick={() => commit(value - step)}
           className={iconButton}
         >
-          <Minus aria-hidden className="size-5" />
+          <img alt="" src={minusIcon} className="size-5" />
         </button>
         <div className="flex min-w-0 flex-1 flex-col items-center justify-center">
           {showLabel && (
@@ -123,8 +126,8 @@ function CounterShadcn({
               } else if (e.key === "Enter") e.currentTarget.blur()
             }}
             className={cn(
-              "w-full min-w-0 cursor-text bg-transparent text-center text-foreground tabular-nums outline-none disabled:cursor-not-allowed",
-              size === "lg" ? "text-[15px] leading-[22px]" : "text-sm leading-5",
+              "numeric w-full min-w-0 cursor-text bg-transparent text-center text-foreground outline-none disabled:cursor-not-allowed",
+              size === "lg" ? "text-base" : "text-sm",
               className
             )}
             {...props}
@@ -138,7 +141,7 @@ function CounterShadcn({
           onClick={() => commit(value + step)}
           className={iconButton}
         >
-          <Plus aria-hidden className="size-5" />
+          <img alt="" src={plusIcon} className="size-5" />
         </button>
       </div>
       {hint && <p className="px-3 text-2xs leading-[14px] tracking-[0.03em] text-muted-foreground">{hint}</p>}

@@ -64,9 +64,9 @@ function SliderShadcn({
         <SliderPrimitive.Thumb
           key={i}
           className={cn(
-            "group/thumb relative block size-4 cursor-pointer rounded-full bg-background shadow-raised outline-none",
-            "hover:not-data-disabled:bg-control-hover focus-visible:border-2 focus-visible:border-slider-mark-active",
-            "data-disabled:cursor-not-allowed data-disabled:opacity-60"
+            "group/thumb relative block size-4 cursor-pointer rounded-full bg-background shadow-slider-thumb outline-none",
+            "hover:not-data-disabled:bg-slider-track focus-visible:border-2 focus-visible:border-slider-mark-active",
+            "data-disabled:cursor-not-allowed data-disabled:shadow-slider-thumb-disabled"
           )}
         >
           {tooltip && (

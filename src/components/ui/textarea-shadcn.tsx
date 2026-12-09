@@ -1,8 +1,8 @@
 import * as React from "react"
-import { Lock } from "lucide-react"
 import { cn } from "cn"
 
 import errorIcon from "@/assets/figma/input-error.svg"
+import lockIcon from "@/assets/figma/input-lock.svg"
 import { inputShadcnVariants } from "@/components/ui/input-shadcn"
 
 /*
@@ -12,6 +12,8 @@ import { inputShadcnVariants } from "@/components/ui/input-shadcn"
  * Default (fixed): 142px tall with a resize handle and scrolling.
  * The resize handle is the three dots from Figma (4px from the outer corner), drawn over the native handle.
  * readOnly shows the lock icon, error shows the error icon; disabled fades the field to 50%.
+ * The text column is 196px wide (192px when hugging) so the icon column never changes the wrapping.
+ * The required mark here is a 12px asterisk glyph (Figma "Required Mark"), unlike the drawn star of Text Input.
  */
 type TextareaShadcnProps = React.ComponentProps<"textarea"> & {
   variant?: "filled" | "outline"
@@ -68,8 +70,8 @@ function TextareaShadcn({
               "peer block w-full bg-transparent text-sm leading-5 text-foreground outline-none",
               "placeholder:text-muted-foreground disabled:cursor-not-allowed",
               hugContent ? "field-sizing-content resize-none" : "textarea-resizer h-full resize-y",
-              "px-[11px]", (error || readOnly) && "pr-10",
-              label ? "pt-[19px] pb-[5px]" : "py-3",
+              hugContent ? "pr-[35px] pl-[11px]" : "pr-[31px] pl-[11px]",
+              label ? "pt-[18px] pb-1" : "py-3",
               className
             )}
             {...props}
@@ -78,22 +80,24 @@ function TextareaShadcn({
             <label
               htmlFor={inputId}
               className={cn(
-                "pointer-events-none absolute top-[5px] left-[11px] truncate text-2xs leading-[14px] tracking-[0.03em] text-muted-foreground transition-[top,font-size,line-height] duration-100",
-                "peer-focus:text-primary group-data-error/field:text-destructive group-data-error/field:peer-focus:text-destructive",
-                "peer-placeholder-shown:peer-not-focus:top-3 peer-placeholder-shown:peer-not-focus:text-sm peer-placeholder-shown:peer-not-focus:leading-5 peer-placeholder-shown:peer-not-focus:tracking-normal"
+                "pointer-events-none absolute top-1 left-[11px] truncate text-2xs leading-[14px] tracking-[0.03em] text-muted-foreground transition-[top,font-size,line-height] duration-100",
+                "[--star:currentColor] peer-focus:text-primary group-data-error/field:text-destructive group-data-error/field:peer-focus:text-destructive",
+                "peer-placeholder-shown:peer-not-focus:top-[11px] peer-placeholder-shown:peer-not-focus:text-sm peer-placeholder-shown:peer-not-focus:leading-5 peer-placeholder-shown:peer-not-focus:tracking-[-0.0025em] peer-placeholder-shown:peer-not-focus:[--star:var(--destructive)]"
               )}
             >
               {label}
               {required && !readOnly && (
-                <span className="ml-px align-top text-[10px] text-destructive">*</span>
+                <span aria-hidden className="inline-block w-1.5 align-top">
+                  <span className="-mt-px block text-xs leading-4 text-(--star)">*</span>
+                </span>
               )}
             </label>
           )}
         </div>
         {error ? (
-          <img alt="" src={errorIcon} className="absolute top-3 right-[11px] size-5" />
+          <img alt="" src={errorIcon} className="absolute top-[11px] right-[11px] size-5" />
         ) : (
-          readOnly && <Lock aria-hidden strokeWidth={1.5} className="absolute top-3 right-[11px] size-5 text-secondary-foreground" />
+          readOnly && <img alt="" src={lockIcon} className="absolute top-[11px] right-[11px] size-5" />
         )}
       </div>
       {hint && (

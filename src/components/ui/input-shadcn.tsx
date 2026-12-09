@@ -1,9 +1,12 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Eye, EyeOff, Lock, X } from "lucide-react"
 import { cn } from "cn"
 
 import errorIcon from "@/assets/figma/input-error.svg"
+import clearIcon from "@/assets/figma/input-clear.svg"
+import eyeIcon from "@/assets/figma/input-eye.svg"
+import eyeOffIcon from "@/assets/figma/input-eye-off.svg"
+import lockIcon from "@/assets/figma/input-lock.svg"
 
 /*
  * Netcracker X 2.0 Text Input (nodes 116922:61803 filled, 116941:63790 outlined).
@@ -17,10 +20,10 @@ import errorIcon from "@/assets/figma/input-error.svg"
 const fieldVariants = cva(
   [
     "group/field relative flex w-full items-center gap-2 rounded-md border px-[11px] transition-colors",
-    "not-focus-within:not-data-disabled:not-data-error:hover:border-field-border-hover",
-    "not-focus-within:data-error:border-destructive",
-    "focus-within:border-primary focus-within:ring-1 focus-within:ring-primary focus-within:ring-inset",
-    "focus-within:data-error:border-destructive focus-within:data-error:ring-destructive",
+    "not-field-focus:not-data-disabled:not-data-error:hover:border-field-border-hover",
+    "not-field-focus:data-error:border-destructive",
+    "field-focus:border-primary field-focus:ring-1 field-focus:ring-primary field-focus:ring-inset",
+    "field-focus:data-error:border-destructive field-focus:data-error:ring-destructive",
     "data-disabled:opacity-50",
   ],
   {
@@ -35,6 +38,17 @@ const fieldVariants = cva(
   }
 )
 
+/** The red star after a required label (Figma "Star Mark": 4.28 x 4.5, 2px from the top of the line). Colour comes from --star. */
+function RequiredMark() {
+  return (
+    <span aria-hidden className="inline-block align-top pt-0.5">
+      <svg width="4.28" height="4.5" viewBox="0 0 4.28125 4.5" className="block fill-(--star)">
+        <path d="M1.76562 4.5L1.82813 2.78125L0.375 3.70313L0 3.04688L1.53125 2.25L0 1.45312L0.375 0.796875L1.82813 1.71875L1.76562 0H2.51562L2.45312 1.71875L3.90625 0.796875L4.28125 1.45312L2.75 2.25L4.28125 3.04688L3.90625 3.70313L2.45312 2.78125L2.51562 4.5H1.76562Z" />
+      </svg>
+    </span>
+  )
+}
+
 type InputShadcnProps = Omit<React.ComponentProps<"input">, "size"> &
   VariantProps<typeof fieldVariants> & {
     label?: string
@@ -44,6 +58,8 @@ type InputShadcnProps = Omit<React.ComponentProps<"input">, "size"> &
     hint?: React.ReactNode
     /** Show a clear button while there is a value. */
     clearable?: boolean
+    /** Text before the value, for example "$". Shown only while there is a value. */
+    prefix?: string
     /** Unit text at the end, for example "kg". */
     postfix?: string
     /** Icon at the end of the field. */
@@ -58,6 +74,7 @@ function InputShadcn({
   label,
   error = false,
   hint,
+  prefix,
   postfix,
   icon,
   clearable,
@@ -86,8 +103,9 @@ function InputShadcn({
     el.dispatchEvent(new Event("input", { bubbles: true }))
     el.focus()
   }
+  // 24px hit area around the 20px icon, with the layout kept at 20px; Figma focus ring: 2px, 4px radius.
   const iconButton =
-    "hidden size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-ring"
+    "hidden size-6 -m-0.5 shrink-0 cursor-pointer items-center justify-center rounded-[4px] outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-field-icon-focus"
 
   return (
     <div data-slot="input" className={cn("flex w-full flex-col gap-1", containerClassName)}>
@@ -97,7 +115,7 @@ function InputShadcn({
         data-disabled={disabled || undefined}
         data-readonly={readOnly || undefined}
       >
-        <div className="relative h-full min-w-0 flex-1">
+        <div className="relative flex h-full min-w-0 flex-1">
           <input
             id={inputId}
             ref={inputRef}
@@ -117,19 +135,29 @@ function InputShadcn({
             {...props}
             type={isPassword && reveal ? "text" : props.type}
           />
+          {prefix && (
+            <span
+              className={cn(
+                "order-first hidden shrink-0 pr-1.5 text-sm leading-5 text-muted-foreground peer-not-placeholder-shown:block",
+                label && floats ? "self-start pt-[18px]" : "self-center"
+              )}
+            >
+              {prefix}
+            </span>
+          )}
           {label && (
             <label
               htmlFor={inputId}
               className={cn(
                 "pointer-events-none absolute left-0 truncate text-muted-foreground transition-[top,font-size,line-height] duration-100",
-                "peer-focus:text-primary group-data-error/field:text-destructive group-data-error/field:peer-focus:text-destructive",
+                "group-data-error/field:text-destructive",
                 floats
-                  ? "top-1 text-2xs leading-[14px] tracking-[0.03em] peer-placeholder-shown:peer-not-focus:top-[10px] peer-placeholder-shown:peer-not-focus:text-sm peer-placeholder-shown:peer-not-focus:leading-5 peer-placeholder-shown:peer-not-focus:tracking-normal"
-                  : "top-1/2 -translate-y-1/2 text-sm leading-5 peer-not-placeholder-shown:hidden"
+                  ? "top-1 text-2xs leading-[14px] tracking-[0.03em] [--star:currentColor] peer-focus:text-primary group-data-error/field:peer-focus:text-destructive peer-placeholder-shown:peer-not-focus:top-[11px] peer-placeholder-shown:peer-not-focus:text-sm peer-placeholder-shown:peer-not-focus:leading-5 peer-placeholder-shown:peer-not-focus:tracking-[-0.0025em] peer-placeholder-shown:peer-not-focus:[--star:var(--destructive)]"
+                  : "top-1/2 -translate-y-1/2 text-sm leading-5 [--star:var(--destructive)] peer-not-placeholder-shown:hidden"
               )}
             >
               {label}
-              {required && <span className="ml-px align-top text-[10px] text-destructive">*</span>}
+              {required && !readOnly && <RequiredMark />}
             </label>
           )}
         </div>
@@ -140,9 +168,7 @@ function InputShadcn({
             onClick={clear}
             className={cn(iconButton, "group-focus-within/field:group-has-[input:not(:placeholder-shown)]/field:flex group-hover/field:group-has-[input:not(:placeholder-shown)]/field:flex")}
           >
-            <span className="flex size-4 items-center justify-center rounded-full bg-secondary-foreground text-primary-foreground">
-              <X aria-hidden strokeWidth={3} className="size-2.5" />
-            </span>
+            <img alt="" src={clearIcon} className="size-5" />
           </button>
         )}
         {isPassword && canEdit && (
@@ -150,15 +176,15 @@ function InputShadcn({
             type="button"
             aria-label={reveal ? "Hide password" : "Show password"}
             onClick={() => setReveal((v) => !v)}
-            className={cn(iconButton, "flex text-secondary-foreground")}
+            className={cn(iconButton, "flex")}
           >
-            {reveal ? <EyeOff aria-hidden strokeWidth={1.5} className="size-5" /> : <Eye aria-hidden strokeWidth={1.5} className="size-5" />}
+            <img alt="" src={reveal ? eyeOffIcon : eyeIcon} className="size-5" />
           </button>
         )}
-        {postfix && <span className="w-5 shrink-0 text-right text-xs text-muted-foreground">{postfix}</span>}
+        {postfix && <span className="min-w-5 shrink-0 text-center text-xs leading-4 text-muted-foreground">{postfix}</span>}
         {icon && <span className="flex size-5 shrink-0 items-center justify-center">{icon}</span>}
         {error && <img alt="" src={errorIcon} className="size-5 shrink-0" />}
-        {readOnly && !error && <Lock aria-hidden strokeWidth={1.5} className="size-5 shrink-0 text-secondary-foreground" />}
+        {readOnly && !error && <img alt="" src={lockIcon} className="size-5 shrink-0" />}
       </div>
       {hint && (
         <p id={hintId} className={cn("px-3 text-2xs leading-[14px] tracking-[0.03em] text-muted-foreground", error && "text-destructive")}>
@@ -169,4 +195,4 @@ function InputShadcn({
   )
 }
 
-export { InputShadcn, fieldVariants as inputShadcnVariants }
+export { InputShadcn, RequiredMark, fieldVariants as inputShadcnVariants }
