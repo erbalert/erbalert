@@ -171,7 +171,7 @@ function SelectItemShadcn({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-8 w-full cursor-pointer items-center rounded-sm px-2 py-[5px] text-sm leading-5 outline-hidden select-none focus:bg-overlay-hover data-disabled:pointer-events-none data-disabled:text-field-disabled-text",
+        "relative flex min-h-8 w-full cursor-pointer items-center rounded-sm px-2 py-[5px] text-sm leading-5 outline-hidden select-none focus:bg-overlay-hover data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:focus:bg-primary data-disabled:pointer-events-none data-disabled:opacity-50",
         className
       )}
       {...props}
