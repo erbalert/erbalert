@@ -5,6 +5,103 @@ import {
   SelectTriggerShadcn,
 } from "@/components/ui/select-shadcn"
 
+import * as React from "react"
+import {
+  SelectSearchShadcn,
+  type SelectOption,
+} from "@/components/ui/select-search-shadcn"
+
+const countries: SelectOption[] = [
+  "Afghanistan",
+  "Albania",
+  "Algeria",
+  "Argentina",
+  "Armenia",
+  "Australia",
+  "North Korea",
+  "South Korea",
+  "Electronic",
+  "Electrocars",
+].map((c) => ({ value: c.toLowerCase(), label: c }))
+
+function SearchDemos() {
+  const [created, setCreated] = React.useState<SelectOption[]>([])
+  const [val, setVal] = React.useState("")
+  const [loading, setLoading] = React.useState(false)
+  const [remote, setRemote] = React.useState<SelectOption[]>([])
+  const timer = React.useRef<number | undefined>(undefined)
+  return (
+    <section>
+      <h2 className={heading}>Select with search</h2>
+      <div className="grid grid-cols-3 gap-5">
+        <div className="flex flex-col gap-2">
+          <SelectSearchShadcn label="Country" options={countries} />
+          <p className={caption}>
+            Печатайте, чтобы искать; Enter / ↓ открывают список.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <SelectSearchShadcn
+            label="Category"
+            options={[...countries, ...created]}
+            value={val}
+            onValueChange={setVal}
+            onCreate={(t) => {
+              const o = { value: t.toLowerCase(), label: t }
+              setCreated((c) => [...c, o])
+              setVal(o.value)
+            }}
+          />
+          <p className={caption}>
+            Create New: введите «Electro» и нажмите Enter.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <SelectSearchShadcn
+            label="From server"
+            options={remote}
+            filter={false}
+            loading={loading}
+            onSearchChange={(t) => {
+              window.clearTimeout(timer.current)
+              setLoading(true)
+              timer.current = window.setTimeout(() => {
+                setRemote(
+                  countries.filter((c) =>
+                    c.label.toLowerCase().includes(t.toLowerCase())
+                  )
+                )
+                setLoading(false)
+              }, 800)
+            }}
+          />
+          <p className={caption}>Loading: список подгружается 0,8 с.</p>
+        </div>
+        <SelectSearchShadcn
+          label="Small"
+          size="sm"
+          variant="outline"
+          options={countries}
+          defaultValue="armenia"
+        />
+        <SelectSearchShadcn
+          label="Error"
+          required
+          error
+          hint="This field is required"
+          options={countries}
+        />
+        <SelectSearchShadcn
+          label="Disabled"
+          disabled
+          options={countries}
+          defaultValue="albania"
+        />
+      </div>
+    </section>
+  )
+}
+
 const states = [
   { name: "Idle", props: {} },
   { name: "Disabled", props: { disabled: true } },
@@ -56,14 +153,22 @@ export function SelectPage() {
                 <span>{name}</span>
                 {columns.map(({ size, value }) => (
                   <SelectShadcn key={size + value} defaultValue={value}>
-                    <SelectTriggerShadcn variant={variant} size={size} label="Label" required {...props} />
+                    <SelectTriggerShadcn
+                      variant={variant}
+                      size={size}
+                      label="Label"
+                      required
+                      {...props}
+                    />
                     <Items />
                   </SelectShadcn>
                 ))}
               </div>
             ))}
           </div>
-          <p className={`${caption} mt-3`}>Hover, Focus и список: наведите, кликните по полю.</p>
+          <p className={`${caption} mt-3`}>
+            Hover, Focus и список: наведите, кликните по полю.
+          </p>
         </section>
       ))}
 
@@ -80,6 +185,8 @@ export function SelectPage() {
           </SelectShadcn>
         </div>
       </section>
+
+      <SearchDemos />
     </main>
   )
 }

@@ -57,6 +57,14 @@ const items = [
     files: [ui("select"), asset("select-chevron-down")],
   },
   {
+    name: "select-search-shadcn",
+    type: "registry:ui",
+    title: "Select with search",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("input-shadcn"), item("loader-shadcn")],
+    files: [ui("select-search")],
+  },
+  {
     name: "switch-shadcn",
     type: "registry:ui",
     title: "Switch",
