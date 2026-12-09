@@ -5,6 +5,7 @@ import { CheckboxPage } from "@/pages/checkbox"
 import { CounterPage } from "@/pages/counter"
 import { CollapsiblePage } from "@/pages/collapsible"
 import { InputPage } from "@/pages/input"
+import { PopoverPage } from "@/pages/popover"
 import { RadioGroupPage } from "@/pages/radio-group"
 import { SegmentedPage } from "@/pages/segmented"
 import { SelectPage } from "@/pages/select"
@@ -33,6 +34,7 @@ const pages: Record<string, ComponentType> = {
   textarea: TextareaPage,
   segmented: SegmentedPage,
   tooltip: TooltipPage,
+  popover: PopoverPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
