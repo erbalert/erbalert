@@ -337,6 +337,14 @@ const items = [
     files: [ui("code-editor")],
   },
   {
+    name: "login-shadcn",
+    type: "registry:ui",
+    title: "Login Page",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("button-shadcn"), item("input-shadcn"), item("select-shadcn"), item("notification-shadcn")],
+    files: [ui("login"), asset("login-bg")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
