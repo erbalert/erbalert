@@ -329,6 +329,14 @@ const items = [
     files: [ui("scroll-area")],
   },
   {
+    name: "code-editor-shadcn",
+    type: "registry:ui",
+    title: "Code Editor",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens"), item("input-shadcn")],
+    files: [ui("code-editor")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
