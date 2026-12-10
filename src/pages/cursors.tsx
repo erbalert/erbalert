@@ -3,7 +3,7 @@ const caption = "text-xs text-muted-foreground"
 
 /*
  * Cursors (Figma page 51) are the standard system cursors drawn for the library (the mouse pointer sprites). On the web a cursor is the CSS `cursor` property,
- * so no component is needed: this page maps each Figma name to its CSS value. Hover a cell to see it. The browser draws the pointer in the user's own system style.
+ * so no component is needed: this page maps each Figma name to its CSS value. Hover a cell to see it. The browser draws the pointer in the user's own system style. "Poof" (the disappearing cloud) has no CSS equivalent and is not listed.
  */
 const cursors: [string, string][] = [
   ["Default", "default"],
@@ -19,7 +19,6 @@ const cursors: [string, string][] = [
   ["Copy", "copy"],
   ["Contextual menu", "context-menu"],
   ["Busy but clickable", "progress"],
-  ["Poof (remove)", "alias"],
   ["Zoom in", "zoom-in"],
   ["Zoom out", "zoom-out"],
   ["Resize north", "n-resize"],
