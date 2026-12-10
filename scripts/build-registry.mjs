@@ -273,6 +273,14 @@ const items = [
     files: [ui("search")],
   },
   {
+    name: "hyperlink-shadcn",
+    type: "registry:ui",
+    title: "Hyperlink",
+    dependencies: cn,
+    registryDependencies: [item("tokens")],
+    files: [ui("hyperlink")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
