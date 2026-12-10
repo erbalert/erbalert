@@ -297,6 +297,14 @@ const items = [
     files: [ui("rich-text-editor"), asset("input-error")],
   },
   {
+    name: "cascader-shadcn",
+    type: "registry:ui",
+    title: "Cascader",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("input-shadcn"), item("loader-shadcn")],
+    files: [ui("cascader"), asset("select-chevron-down")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
