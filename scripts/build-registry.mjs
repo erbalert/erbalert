@@ -305,6 +305,14 @@ const items = [
     files: [ui("cascader"), asset("select-chevron-down")],
   },
   {
+    name: "param-control-shadcn",
+    type: "registry:ui",
+    title: "Parameter Control",
+    dependencies: cn,
+    registryDependencies: [item("tokens"), item("inline-edit-shadcn")],
+    files: [ui("param-control")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

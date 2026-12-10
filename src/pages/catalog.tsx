@@ -18,6 +18,7 @@ import { CalendarPage } from "@/pages/calendar"
 import { DatePickerPage } from "@/pages/date-picker"
 import { TimePickerPage } from "@/pages/time-picker"
 import { DateTimePickerPage } from "@/pages/date-time-picker"
+import { ParamControlPage } from "@/pages/param-control"
 import { ValidationPage } from "@/pages/validation"
 import { CascaderPage } from "@/pages/cascader"
 import { RichTextEditorPage } from "@/pages/rich-text-editor"
@@ -89,6 +90,7 @@ const pages: Record<string, ComponentType> = {
   "rich-text-editor": RichTextEditorPage,
   cascader: CascaderPage,
   validation: ValidationPage,
+  "param-control": ParamControlPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
