@@ -30,7 +30,7 @@ const items = [
     description:
       "Colors, typography, spacing and shadows. After adding, add the line @import ./styles/tokens/index.css to your main CSS file, after tailwindcss and tw-animate-css.",
     dependencies: ["tw-animate-css", "inter-ui", "@fontsource-variable/roboto-mono"],
-    files: ["index", "primitives", "semantic", "components", "theme", "typography", "spacing"].map(token),
+    files: ["index", "primitives", "semantic", "components", "theme", "typography", "spacing", "utilities"].map(token),
   },
   {
     name: "button-shadcn",

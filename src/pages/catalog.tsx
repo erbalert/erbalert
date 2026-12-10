@@ -94,6 +94,8 @@ const pages: Record<string, ComponentType> = {
   validation: ValidationPage,
   "param-control": ParamControlPage,
   scrollbar: ScrollbarPage,
+  "scroll-area": ScrollbarPage,
+  "select-search": SelectPage,
   cursors: CursorsPage,
 }
 
