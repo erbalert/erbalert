@@ -257,6 +257,14 @@ const items = [
     files: [ui("date-time-picker")],
   },
   {
+    name: "upload-shadcn",
+    type: "registry:ui",
+    title: "Upload & Attachments",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens"), item("notification-shadcn"), item("loader-shadcn")],
+    files: [ui("upload")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
