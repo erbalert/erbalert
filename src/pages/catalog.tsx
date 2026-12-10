@@ -18,6 +18,7 @@ import { CalendarPage } from "@/pages/calendar"
 import { DatePickerPage } from "@/pages/date-picker"
 import { TimePickerPage } from "@/pages/time-picker"
 import { DateTimePickerPage } from "@/pages/date-time-picker"
+import { ChartsPage } from "@/pages/charts"
 import { LoginPage } from "@/pages/login"
 import { CodeEditorPage } from "@/pages/code-editor"
 import { ScrollbarPage } from "@/pages/scrollbar"
@@ -101,6 +102,9 @@ const pages: Record<string, ComponentType> = {
   cursors: CursorsPage,
   "code-editor": CodeEditorPage,
   login: LoginPage,
+  charts: ChartsPage,
+  chart: ChartsPage,
+  graphs: ChartsPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

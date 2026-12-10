@@ -30,7 +30,7 @@ const items = [
     description:
       "Colors, typography, spacing and shadows. After adding, add the line @import ./styles/tokens/index.css to your main CSS file, after tailwindcss and tw-animate-css.",
     dependencies: ["tw-animate-css", "inter-ui", "@fontsource-variable/roboto-mono"],
-    files: ["index", "primitives", "semantic", "components", "theme", "typography", "spacing", "utilities"].map(token),
+    files: ["index", "primitives", "semantic", "components", "theme", "typography", "spacing", "utilities", "charts"].map(token),
   },
   {
     name: "button-shadcn",
@@ -343,6 +343,14 @@ const items = [
     dependencies: [...cn, "radix-ui", "lucide-react"],
     registryDependencies: [item("tokens"), item("button-shadcn"), item("input-shadcn"), item("select-shadcn"), item("notification-shadcn")],
     files: [ui("login"), asset("login-bg")],
+  },
+  {
+    name: "chart-shadcn",
+    type: "registry:ui",
+    title: "Graphs",
+    dependencies: cn,
+    registryDependencies: [item("tokens")],
+    files: [ui("chart")],
   },
   {
     name: "checkbox-shadcn",
