@@ -313,6 +313,14 @@ const items = [
     files: [ui("param-control")],
   },
   {
+    name: "scroll-area-shadcn",
+    type: "registry:ui",
+    title: "Scrollbar",
+    dependencies: cn,
+    registryDependencies: [item("tokens")],
+    files: [ui("scroll-area")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",

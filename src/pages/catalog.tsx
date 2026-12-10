@@ -18,6 +18,8 @@ import { CalendarPage } from "@/pages/calendar"
 import { DatePickerPage } from "@/pages/date-picker"
 import { TimePickerPage } from "@/pages/time-picker"
 import { DateTimePickerPage } from "@/pages/date-time-picker"
+import { ScrollbarPage } from "@/pages/scrollbar"
+import { CursorsPage } from "@/pages/cursors"
 import { ParamControlPage } from "@/pages/param-control"
 import { ValidationPage } from "@/pages/validation"
 import { CascaderPage } from "@/pages/cascader"
@@ -91,6 +93,8 @@ const pages: Record<string, ComponentType> = {
   cascader: CascaderPage,
   validation: ValidationPage,
   "param-control": ParamControlPage,
+  scrollbar: ScrollbarPage,
+  cursors: CursorsPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {
