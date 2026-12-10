@@ -18,6 +18,7 @@ import { CalendarPage } from "@/pages/calendar"
 import { DatePickerPage } from "@/pages/date-picker"
 import { TimePickerPage } from "@/pages/time-picker"
 import { DateTimePickerPage } from "@/pages/date-time-picker"
+import { InlineEditPage } from "@/pages/inline-edit"
 import { HyperlinkPage } from "@/pages/hyperlink"
 import { SearchPage } from "@/pages/search"
 import { UploadPage } from "@/pages/upload"
@@ -81,6 +82,7 @@ const pages: Record<string, ComponentType> = {
   upload: UploadPage,
   search: SearchPage,
   hyperlink: HyperlinkPage,
+  "inline-edit": InlineEditPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

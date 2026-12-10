@@ -281,6 +281,14 @@ const items = [
     files: [ui("hyperlink")],
   },
   {
+    name: "inline-edit-shadcn",
+    type: "registry:ui",
+    title: "Inline Edit",
+    dependencies: [...cn, "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("inline-edit")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
