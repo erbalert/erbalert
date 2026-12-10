@@ -13,6 +13,7 @@ carries the `Shadcn` mark: `ButtonShadcn`, `button-shadcn.tsx`.
 | Add a shadcn component and mark it | `npm run add -- dialog` |
 | Mark components added by plain `shadcn add` | `npm run mark-shadcn` |
 | Build the registry into `public/r` | `npm run build:registry` |
+| Pack the Claude skill into `release/` (offline install) | `npm run build:skill` |
 
 A new component also needs a showcase page and an entry in `src/pages/catalog.tsx`, and an item in
 `scripts/build-registry.mjs` to be installable by teams.

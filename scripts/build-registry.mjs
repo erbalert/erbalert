@@ -366,7 +366,7 @@ const items = [
     title: "Radio",
     dependencies: ["cn", "radix-ui"],
     registryDependencies: [item("tokens")],
-    files: [ui("radio-group")],
+    files: [ui("radio-group"), asset("input-error")],
   },
   {
     name: "textarea-shadcn",
@@ -382,7 +382,7 @@ const items = [
     title: "Counter",
     dependencies: ["cn", "class-variance-authority", "lucide-react"],
     registryDependencies: [item("tokens")],
-    files: [ui("counter")],
+    files: [ui("counter"), asset("counter-minus"), asset("counter-plus")],
   },
   {
     name: "slider-shadcn",
@@ -408,6 +408,29 @@ const items = [
     files: [ui("collapsible")],
   },
 ]
+
+// Fail the build when an item imports a file that installing it would not bring.
+const byUrl = new Map(items.map((i) => [item(i.name), i]))
+const missing = items.flatMap((entry) => {
+  const seen = new Set()
+  const visit = (i) => {
+    if (seen.has(i)) return
+    seen.add(i)
+    for (const dep of i.registryDependencies ?? []) visit(byUrl.get(dep))
+  }
+  visit(entry)
+  const shipped = new Set([...seen].flatMap((i) => i.files.map((f) => f.path)))
+  return entry.files
+    .filter((f) => f.path.endsWith(".tsx"))
+    .flatMap((f) => [...fs.readFileSync(path.join(root, f.path), "utf8").matchAll(/from "@\/([^"]+)"/g)])
+    .map(([, imported]) => `src/${imported}${imported.endsWith(".svg") ? "" : ".tsx"}`)
+    .filter((file) => !shipped.has(file))
+    .map((file) => `${entry.name}: ${file}`)
+})
+if (missing.length) {
+  console.error(`Registry items miss files:\n${missing.join("\n")}`)
+  process.exit(1)
+}
 
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",

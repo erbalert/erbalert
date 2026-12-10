@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "add": "node scripts/add.mjs",
     "mark-shadcn": "node scripts/mark-shadcn.mjs",
-    "build:registry": "node scripts/build-registry.mjs"
+    "build:registry": "node scripts/build-registry.mjs",
+    "build:skill": "node scripts/build-skill.mjs"
   },
   "dependencies": {
     "@fontsource-variable/roboto-mono": "^5.3.1",
