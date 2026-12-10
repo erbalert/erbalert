@@ -289,6 +289,14 @@ const items = [
     files: [ui("inline-edit")],
   },
   {
+    name: "rich-text-editor-shadcn",
+    type: "registry:ui",
+    title: "Rich Text Editor",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("input-shadcn")],
+    files: [ui("rich-text-editor"), asset("input-error")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
