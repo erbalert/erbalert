@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/select-shadcn"
 
 import * as React from "react"
+import { MultiSelectShadcn } from "@/components/ui/multi-select-shadcn"
 import {
   SelectSearchShadcn,
   type SelectOption,
@@ -23,6 +24,121 @@ const countries: SelectOption[] = [
   "Electronic",
   "Electrocars",
 ].map((c) => ({ value: c.toLowerCase(), label: c }))
+
+const people: SelectOption[] = [
+  "vanessa.mariam@mail.com",
+  "william.martinos@mail.com",
+  "chevonne.margot@mail.com",
+  "mathis.florine@mail.com",
+  "philbert.samuel@mail.com",
+].map((c) => ({ value: c, label: c }))
+
+function MultiDemos() {
+  const [created, setCreated] = React.useState<SelectOption[]>([])
+  const [vals, setVals] = React.useState<string[]>(["vanessa.mariam@mail.com"])
+  const [many, setMany] = React.useState<string[]>(people.map((p) => p.value))
+  return (
+    <section>
+      <h2 className={heading}>Multiple Select</h2>
+      {(["filled", "outline"] as const).map((variant) => (
+        <div key={variant} className="mb-5">
+          <p className={`${caption} mb-2`}>variant: {variant}</p>
+          <div className="grid grid-cols-4 gap-5">
+            <MultiSelectShadcn
+              variant={variant}
+              required
+              label="Label"
+              options={people}
+            />
+            <MultiSelectShadcn
+              variant={variant}
+              required
+              label="Label"
+              options={people}
+              defaultValue={[people[0].value]}
+            />
+            <MultiSelectShadcn
+              variant={variant}
+              required
+              error
+              hint="This field is required"
+              label="Label"
+              options={people}
+            />
+            <MultiSelectShadcn
+              variant={variant}
+              required
+              error
+              hint="Error text"
+              label="Label"
+              options={people}
+              defaultValue={[people[0].value]}
+            />
+            <MultiSelectShadcn
+              variant={variant}
+              disabled
+              label="Label"
+              options={people}
+            />
+            <MultiSelectShadcn
+              variant={variant}
+              disabled
+              label="Label"
+              options={people}
+              defaultValue={[people[0].value]}
+            />
+            <MultiSelectShadcn
+              variant={variant}
+              readOnly
+              label="Label"
+              options={people}
+            />
+            <MultiSelectShadcn
+              variant={variant}
+              readOnly
+              label="Label"
+              options={people}
+              defaultValue={[people[0].value]}
+            />
+          </div>
+        </div>
+      ))}
+      <div className="grid grid-cols-3 gap-5">
+        <div className="flex flex-col gap-2">
+          <MultiSelectShadcn
+            label="Recipients"
+            options={[...people, ...created]}
+            value={vals}
+            onValueChange={setVals}
+            onCreate={(t) => {
+              setCreated((c) => [...c, { value: t, label: t }])
+              setVals((v) => [...v, t])
+            }}
+            hint="Hint text"
+          />
+          <p className={caption}>
+            Tab, печатайте для поиска; Enter, пробел или ↓ открывают список, ↑↓
+            выбирают, Enter отмечает, список остаётся открытым. Esc закрывает.
+            Новый адрес: Enter на «Press Enter to create». Backspace убирает
+            последнее.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <MultiSelectShadcn
+            label="Limited height"
+            options={people}
+            value={many}
+            onValueChange={setMany}
+            maxFieldHeight={84}
+          />
+          <p className={caption}>
+            Много значений: поле ограничено по высоте и прокручивается.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function SearchDemos() {
   const [created, setCreated] = React.useState<SelectOption[]>([])
@@ -187,6 +303,7 @@ export function SelectPage() {
       </section>
 
       <SearchDemos />
+      <MultiDemos />
     </main>
   )
 }

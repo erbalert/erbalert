@@ -14,7 +14,7 @@ import { CircularLoaderShadcn } from "@/components/ui/loader-shadcn"
  * Nothing found: a grey "Nothing found" row with a no-entry icon. `onCreate` ("Create New"): when the text has no exact match
  * the list adds the typed text with a blue "Press Enter to create" line; Enter calls onCreate(text). `loading` shows the circular loader in the list
  * (use it while options come from a server and filter them yourself with `filter={false}`).
- * Not built: the phone-number mask example, the Multiple Select page.
+ * Not built: the phone-number mask example (Multiple Select is in multi-select-shadcn).
  */
 type SelectOption = { value: string; label: string; disabled?: boolean }
 

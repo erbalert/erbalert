@@ -65,6 +65,14 @@ const items = [
     files: [ui("select-search")],
   },
   {
+    name: "multi-select-shadcn",
+    type: "registry:ui",
+    title: "Multiple Select",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens"), item("input-shadcn"), item("select-search-shadcn")],
+    files: [ui("multi-select"), asset("select-chevron-down"), asset("input-clear"), asset("input-error"), asset("input-lock")],
+  },
+  {
     name: "switch-shadcn",
     type: "registry:ui",
     title: "Switch",
