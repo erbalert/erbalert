@@ -18,6 +18,7 @@ import { CalendarPage } from "@/pages/calendar"
 import { DatePickerPage } from "@/pages/date-picker"
 import { TimePickerPage } from "@/pages/time-picker"
 import { DateTimePickerPage } from "@/pages/date-time-picker"
+import { SearchPage } from "@/pages/search"
 import { UploadPage } from "@/pages/upload"
 import { MenuPage } from "@/pages/menu"
 import { NotificationPage } from "@/pages/notification"
@@ -77,6 +78,7 @@ const pages: Record<string, ComponentType> = {
   "time-picker": TimePickerPage,
   "date-time-picker": DateTimePickerPage,
   upload: UploadPage,
+  search: SearchPage,
 }
 
 const sources = import.meta.glob<string>("/src/components/ui/*-shadcn.tsx", {

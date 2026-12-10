@@ -265,6 +265,14 @@ const items = [
     files: [ui("upload")],
   },
   {
+    name: "search-shadcn",
+    type: "registry:ui",
+    title: "Search",
+    dependencies: [...cn, "radix-ui", "lucide-react"],
+    registryDependencies: [item("tokens")],
+    files: [ui("search")],
+  },
+  {
     name: "checkbox-shadcn",
     type: "registry:ui",
     title: "Checkbox",
